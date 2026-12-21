@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+
+# Node
+node_modules/
+
+# Local binary tools (e.g. Rhubarb Lip Sync)
+project/tools/
+
+# Rendered & generated outputs
+project/frames/
+project/stills/
+*.mp4
+mix.wav
+project/mix.wav
+project/dlg*.wav
+project/voice.mp3
+project/qa.jpg
+*.log

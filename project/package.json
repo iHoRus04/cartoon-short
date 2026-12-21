@@ -1,0 +1,6 @@
+{
+  "dependencies": {
+    "dejavu-fonts-ttf": "^2.37.3",
+    "playwright": "^1.66.0"
+  }
+}
