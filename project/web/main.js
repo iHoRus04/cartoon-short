@@ -267,8 +267,8 @@ function state(i, k) {
   // ==================== SCENE 4 (i === 3, 34.00 - 52.50s): FALSE 9 BREAKS CAGE -> 78' FK (2-1) -> 86' ASSIST & EQUALIZER (2-2) -> MOURINHO ====================
   else if (i === 3) {
     const shatterT = 35.10;
-    const fkStart  = 41.80, fkGoal = 43.65; // 78' Top corner free kick (2-1)
-    const tbStart  = 46.15, eqShot = 48.25, eqGoal = 49.05; // 86' Messi visible through-ball assist (46.15-48.25s, incl. 0:48!) -> #8 strike -> 2-2!
+    const fkStart = 41.80, fkGoal = 43.65; // 78' Top corner free kick (2-1)
+    const tbStart = 46.15, eqShot = 48.25, eqGoal = 49.05; // 86' Messi visible through-ball assist (46.15-48.25s, incl. 0:48!) -> #8 strike -> 2-2!
 
     const warmU = ez(cl((absT - shatterT) / 0.65));
     setWembleyLights(mix(1.9, 0.45, warmU), mix(0.35, 0.30, warmU), mix(0.85, 1.95, warmU), warmU);
@@ -429,15 +429,15 @@ function state(i, k) {
 
     // Smooth camera: False-9 diagram -> 78' FK + diving GK -> 86' Messi assist + #8 strike + GK in goal (0:48) -> clean empty-pitch pan (0:50) -> Mourinho (0:51)
     viewPath('wem', [
-      [0.00, [ 0.25, 5.95, 6.45,  0.30, 0.45,  1.15]],
-      [0.33, [ 0.28, 5.55, 6.05,  0.34, 0.48,  1.20]],
-      [0.41, [ 3.05, 1.66, 3.65,  3.32, 1.56, -1.45]],
-      [0.57, [ 3.28, 1.68, 3.18,  3.48, 1.58, -1.45]],
-      [0.63, [ 2.18, 1.80, 5.65,  2.66, 1.28, -1.15]],
-      [0.76, [ 2.22, 1.76, 5.55,  2.70, 1.30, -1.15]],
-      [0.83, [ 2.32, 1.74, 5.35,  2.80, 1.34, -1.25]],
-      [0.89, [-2.22, 1.36, 3.45, -2.25, 1.24,  0.22]],
-      [1.00, [-2.24, 1.36, 3.28, -2.25, 1.24,  0.22]]
+      [0.00, [0.25, 5.95, 6.45, 0.30, 0.45, 1.15]],
+      [0.33, [0.28, 5.55, 6.05, 0.34, 0.48, 1.20]],
+      [0.41, [3.05, 1.66, 3.65, 3.32, 1.56, -1.45]],
+      [0.57, [3.28, 1.68, 3.18, 3.48, 1.58, -1.45]],
+      [0.63, [2.18, 1.80, 5.65, 2.66, 1.28, -1.15]],
+      [0.76, [2.22, 1.76, 5.55, 2.70, 1.30, -1.15]],
+      [0.83, [2.32, 1.74, 5.35, 2.80, 1.34, -1.25]],
+      [0.89, [-2.22, 1.36, 3.45, -2.25, 1.24, 0.22]],
+      [1.00, [-2.24, 1.36, 3.28, -2.25, 1.24, 0.22]]
     ], k, 42, 5.2);
 
     if (Math.abs(absT - shatterT) < 0.22) shake(0.042 * (1 - Math.abs(absT - shatterT) / 0.22));
@@ -446,12 +446,12 @@ function state(i, k) {
 
   // ==================== SCENE 5 (i === 4, 52.50 - 68.98s): 90+3 RONALDO LONG SHOT OFF CROSSBAR -> 1v1 SHOULDER DROP -> MESSI FAR-CORNER SHOT ====================
   else if (i === 4) {
-    const barHitT   = 55.00; // Ronaldo's long shot slams crossbar right at 0:55 beside leaping Iker!
-    const rebEndT   = 56.85; // Rebound lands cleanly at Messi's feet
-    const tackT     = 59.85; // 2 Barcelona defenders slide-tackle cleanly separated from Messi + turf dust
-    const dropT     = 63.65; // "One shoulder drop sends him sliding."
-    const shotT     = 65.95; // Messi visible curling the low far-corner shot!
-    const goalT     = 66.92; // "Three-two!" ball buries inside far corner past diving BARCA_GK by 1:07 (67.00s)!
+    const barHitT = 55.00; // Ronaldo's long shot slams crossbar right at 0:55 beside leaping Iker!
+    const rebEndT = 56.85; // Rebound lands cleanly at Messi's feet
+    const tackT = 59.85; // 2 Barcelona defenders slide-tackle cleanly separated from Messi + turf dust
+    const dropT = 63.65; // "One shoulder drop sends him sliding."
+    const shotT = 65.95; // Messi visible curling the low far-corner shot!
+    const goalT = 66.92; // "Three-two!" ball buries inside far corner past diving BARCA_GK by 1:07 (67.00s)!
 
     setWembleyLights(0.45, 0.35, 1.95, 0.95);
 
@@ -636,14 +636,14 @@ function state(i, k) {
 
     // Smooth camera: Ronaldo long shot + leaping Iker + crossbar sparks (0:55) -> Messi clear face (0:59) -> 1v1 drop (1:04) -> Messi far-corner shot + diving GK + 3-2 (1:07)
     viewPath('wem', [
-      [0.00, [ 2.34, 1.72, 5.52,  2.70, 1.36, -1.15]],
-      [0.20, [ 2.38, 1.70, 5.38,  2.72, 1.38, -1.15]],
-      [0.32, [-0.95, 1.68, 5.25, -0.85, 1.05,  2.00]],
-      [0.44, [-0.30, 1.68, 5.15, -0.32, 1.06,  1.88]],
-      [0.70, [ 0.04, 1.82, 7.05,  0.04, 1.00,  1.95]],
-      [0.81, [ 0.18, 1.78, 6.85,  0.18, 0.98,  1.88]],
-      [0.87, [ 2.50, 1.70, 5.45,  2.90, 1.32, -1.25]],
-      [1.00, [ 2.54, 1.68, 5.28,  2.92, 1.34, -1.25]]
+      [0.00, [2.34, 1.72, 5.52, 2.70, 1.36, -1.15]],
+      [0.20, [2.38, 1.70, 5.38, 2.72, 1.38, -1.15]],
+      [0.32, [-0.95, 1.68, 5.25, -0.85, 1.05, 2.00]],
+      [0.44, [-0.30, 1.68, 5.15, -0.32, 1.06, 1.88]],
+      [0.70, [0.04, 1.82, 7.05, 0.04, 1.00, 1.95]],
+      [0.81, [0.18, 1.78, 6.85, 0.18, 0.98, 1.88]],
+      [0.87, [2.50, 1.70, 5.45, 2.90, 1.32, -1.25]],
+      [1.00, [2.54, 1.68, 5.28, 2.92, 1.34, -1.25]]
     ], k, 42, 5.2);
 
     if (Math.abs(absT - barHitT) < 0.24) shake(0.056 * (1 - Math.abs(absT - barHitT) / 0.24));
@@ -759,9 +759,9 @@ function state(i, k) {
       [0.00, [3.18, 0.98, 0.40, 3.26, 0.45, -0.18]],
       [0.24, [3.20, 0.92, 0.32, 3.26, 0.45, -0.18]],
       [0.33, [3.20, 0.90, 0.29, 3.26, 0.45, -0.18]],
-      [0.39, [3.84, 1.24, 2.78, 3.92, 1.12,  0.08]],
-      [0.74, [3.88, 1.24, 2.34, 3.92, 1.16,  0.08]],
-      [1.00, [3.90, 1.23, 2.12, 3.92, 1.18,  0.08]]
+      [0.39, [3.84, 1.24, 2.78, 3.92, 1.12, 0.08]],
+      [0.74, [3.88, 1.24, 2.34, 3.92, 1.16, 0.08]],
+      [1.00, [3.90, 1.23, 2.12, 3.92, 1.18, 0.08]]
     ], k, 40, k < 0.36 ? 4.2 : 5.4);
 
     if (buzzOn) shake(0.006);

@@ -47,10 +47,10 @@ export const CAST = {
   MEDIC: { style: 'buzz', hair: '#2a221c', skin: '#f2c7a2', shirt: '#276885', shorts: '#1d2d44', boots: '#f0f2f7' },
   RAMOS: { style: 'long', hair: '#4a301a', skin: '#ebbda0', kit: 'madrid', shirt: '#f7f7fb', shorts: '#f7f7fb', num: '4' },
   RMA_RED4: { style: 'buzz', hair: '#1d1614', skin: '#e6b48e', kit: 'madrid', shirt: '#f7f7fb', shorts: '#f7f7fb', num: '4' },
-  IKER:  { style: 'buzz', hair: '#241a14', skin: '#f2c7a2', kit: 'madrid_gk', shirt: '#245c73', shorts: '#1d495c', num: '1' },
+  IKER: { style: 'buzz', hair: '#241a14', skin: '#f2c7a2', kit: 'madrid_gk', shirt: '#245c73', shorts: '#1d495c', num: '1' },
   BARCA_GK: { style: 'buzz', hair: '#1d1613', skin: '#f0c39e', kit: 'barca_gk', shirt: '#237a56', shorts: '#182430', num: '1' },
-  KAKA:  { style: 'kid', hair: '#261812', skin: '#f4cba8', kit: 'madrid', shirt: '#f7f7fb', shorts: '#f7f7fb', num: '8' },
-  MOU:   { style: 'saltpepper', hair: '#3b3f4a', skin: '#e8bea0', shirt: '#1e222c', shorts: '#181b24', coat: 1, wide: 1.06 },
+  KAKA: { style: 'kid', hair: '#261812', skin: '#f4cba8', kit: 'madrid', shirt: '#f7f7fb', shorts: '#f7f7fb', num: '8' },
+  MOU: { style: 'saltpepper', hair: '#3b3f4a', skin: '#e8bea0', shirt: '#1e222c', shorts: '#181b24', coat: 1, wide: 1.06 },
   MATES: [{ style: 'bald', hair: '#3a2a20', skin: '#e8b88a', num: '5' }, { style: 'buzz', hair: '#1c120c', skin: '#a8714c', num: '9', wide: 1.1 }, { style: 'blond', hair: '#ebd678', num: '23' }].map(m => ({ ...m, kit: 'madrid', shirt: '#f7f7fb', shorts: '#f7f7fb' })),
   FOE: [0, 1, 2, 3].map(i => ({
     style: ['buzz', 'kid', 'blond', 'slick'][i],
