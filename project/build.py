@@ -1,8 +1,8 @@
 import json, os, re
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
 
-# Tập 5/5: Load timeline & subtitles from ep5_config.json (voice=95.32s + 2.50s silent black end card = 97.8333s / 2935 frames @ 30fps)
-CFG = json.load(open('ep5_config.json', encoding='utf-8'))
+# Standalone WHAT IF Episode ("If United Go Down"): voice=54.3608s + 2.50s silent black end card = 56.8667s / 1706 frames @ 30fps
+CFG = json.load(open('whatif_utd_config.json', encoding='utf-8'))
 N_FRAMES = CFG['n_frames']
 
 S = [

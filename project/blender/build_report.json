@@ -1,0 +1,188 @@
+{
+ "stadium_roof": {
+  "glb": {
+   "tris": 13728,
+   "prims": 28,
+   "rot_or_scale": [],
+   "bytes": 482004,
+   "size_xyz": [
+    0.88,
+    0.431,
+    0.6
+   ],
+   "min": [
+    -0.44,
+    0,
+    -0.3
+   ],
+   "max": [
+    0.44,
+    0.431,
+    0.3
+   ],
+   "textures": 0,
+   "nodes": 21
+  },
+  "normal_problems": [],
+  "touching_pairs": [
+   [
+    "RoofModelBase",
+    "RoofModelStand",
+    48
+   ],
+   [
+    "RoofColumns",
+    "RoofRafters",
+    91
+   ]
+  ],
+  "motion": {}
+ },
+ "bank_vault": {
+  "glb": {
+   "tris": 13660,
+   "prims": 21,
+   "rot_or_scale": [],
+   "bytes": 368920,
+   "size_xyz": [
+    1.4,
+    2.2,
+    1.738
+   ],
+   "min": [
+    -0.7,
+    0,
+    -0.869
+   ],
+   "max": [
+    0.7,
+    2.2,
+    0.869
+   ],
+   "textures": 0,
+   "nodes": 9
+  },
+  "normal_problems": [],
+  "touching_pairs": [
+   [
+    "VaultBody",
+    "VaultHingeBody",
+    40
+   ],
+   [
+    "VaultDoor",
+    "VaultBolts",
+    120
+   ],
+   [
+    "VaultDoor",
+    "VaultDial",
+    20
+   ]
+  ],
+  "motion": {
+   "door_at_0_deg": 0,
+   "door_at_12_deg": 0,
+   "door_at_24_deg": 0,
+   "door_at_36_deg": 0,
+   "door_at_48_deg": 0,
+   "door_at_50_deg": 0
+  }
+ },
+ "money_counter": {
+  "glb": {
+   "tris": 4528,
+   "prims": 24,
+   "rot_or_scale": [],
+   "bytes": 142280,
+   "size_xyz": [
+    0.438,
+    0.399,
+    0.36
+   ],
+   "min": [
+    -0.219,
+    0,
+    -0.18
+   ],
+   "max": [
+    0.219,
+    0.399,
+    0.18
+   ],
+   "textures": 0,
+   "nodes": 14
+  },
+  "normal_problems": [],
+  "touching_pairs": [
+   [
+    "CounterBody",
+    "CounterBezel",
+    12
+   ],
+   [
+    "CounterBody",
+    "CounterButton_1",
+    19
+   ],
+   [
+    "CounterBody",
+    "CounterButton_2",
+    19
+   ],
+   [
+    "CounterBody",
+    "CounterButton_3",
+    19
+   ]
+  ],
+  "motion": {
+   "CounterRoller_A_spin_hits": 0,
+   "CounterRoller_B_spin_hits": 0
+  }
+ },
+ "rainy_stadium": {
+  "glb": {
+   "tris": 32152,
+   "prims": 35,
+   "rot_or_scale": [],
+   "bytes": 1075724,
+   "size_xyz": [
+    32,
+    8.95,
+    11.59
+   ],
+   "min": [
+    -16,
+    0,
+    -5.795
+   ],
+   "max": [
+    16,
+    8.95,
+    5.795
+   ],
+   "textures": 0,
+   "nodes": 16
+  },
+  "normal_problems": [],
+  "touching_pairs": [
+   [
+    "StandTiers",
+    "StandColumns",
+    60
+   ],
+   [
+    "StandBackWall",
+    "StandWindows",
+    152
+   ],
+   [
+    "StandRoof",
+    "StandColumns",
+    33
+   ]
+  ],
+  "motion": {}
+ }
+}

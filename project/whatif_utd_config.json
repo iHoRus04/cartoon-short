@@ -1,0 +1,121 @@
+{
+  "episode": "WHAT IF",
+  "title": "If United Go Down",
+  "voice_file": "voice.mp3",
+  "voice_duration_s": 54.3608,
+  "end_card_silence_s": 2.5,
+  "end_card_start_s": 54.3667,
+  "total_duration_s": 56.8667,
+  "fps": 30,
+  "n_frames": 1706,
+  "rules": {
+    "resolution": "1080x1920",
+    "skin_hex": ["#f5c9a0", "#f2c7a2", "#ffd9b3", "#e8b88a"],
+    "subtitle_lang": "en",
+    "subtitle_highlight_color": "#ffd93b",
+    "lipsync": false,
+    "club_logos_or_sponsors": false,
+    "fictional_story_text": false,
+    "forbidden_sfx": ["crowd", "laugh_track", "whoosh", "rain_noise", "drums"]
+  },
+  "scenes": [
+    {
+      "index": 0,
+      "scene_num": 1,
+      "name": "Dark Room: Final Table Row 18 & 1974 Calendar",
+      "anchor_quote": "What if Manchester United",
+      "start_s": 0.0,
+      "end_s": 13.06,
+      "pins": [[2.15, 0.24], [6.95, 0.54], [8.80, 0.76]]
+    },
+    {
+      "index": 1,
+      "scene_num": 2,
+      "name": "Bright Party Room: Liverpool, City, Arsenal Fans & Empty Easy Points Jar",
+      "anchor_quote": "The internet melts.",
+      "start_s": 13.06,
+      "end_s": 20.4,
+      "pins": [[15.0, 0.25], [16.6, 0.48], [18.35, 0.72]]
+    },
+    {
+      "index": 2,
+      "scene_num": 3,
+      "name": "Cold Red Vault Room: -£100M Chart & Leaking Roof Bucket",
+      "anchor_quote": "Old Trafford loses over",
+      "start_s": 20.4,
+      "end_s": 28.72,
+      "pins": [[24.4, 0.46], [26.15, 0.66], [27.4, 0.84]]
+    },
+    {
+      "index": 3,
+      "scene_num": 4,
+      "name": "Dark Blue Dressing Room: Shattered Glass Sign & 4 Silhouette Players Leaving",
+      "anchor_quote": "But the real comedy",
+      "start_s": 28.72,
+      "end_s": 39.02,
+      "pins": [[31.5, 0.24], [35.4, 0.6], [37.4, 0.82]]
+    },
+    {
+      "index": 4,
+      "scene_num": 5,
+      "name": "Rainy Stadium Amber Floodlights: Raincoat Fan, Torn Umbrella & 46-Game Block",
+      "anchor_quote": "Goodbye, Champions League anthem.",
+      "start_s": 39.02,
+      "end_s": 46.86,
+      "pins": [[41.5, 0.32], [44.2, 0.66]]
+    },
+    {
+      "index": 5,
+      "scene_num": 5,
+      "name": "Rainy Stadium Cut at 'Leeds needed': Tactical Board -> Lock on Red Stamp",
+      "anchor_quote": "Leeds needed sixteen years",
+      "start_s": 46.86,
+      "end_s": 50.28,
+      "pins": [[47.65, 0.32], [48.85, 0.68]]
+    },
+    {
+      "index": 6,
+      "scene_num": 6,
+      "name": "Split Lightning Room: BACK IN 1 vs NEXT LEEDS Doors",
+      "anchor_quote": "So if United go",
+      "start_s": 50.28,
+      "end_s": 54.3667,
+      "pins": [[52.1, 0.44], [53.2, 0.72]]
+    },
+    {
+      "index": 7,
+      "scene_num": 7,
+      "name": "2.5s Silent Black End Card",
+      "anchor_quote": "[End Card]",
+      "start_s": 54.3667,
+      "end_s": 56.8667,
+      "pins": []
+    }
+  ],
+  "subtitles": [
+    [0.14, 3.04, "What if Manchester United actually go down?"],
+    [3.34, 4.70, "It stops being a meme."],
+    [4.92, 6.88, "It's the biggest party in football."],
+    [7.30, 9.72, "For the first time since 1974,"],
+    [9.94, 12.80, "the Theatre of Dreams is painting the Championship red."],
+    [13.28, 14.80, "The internet melts."],
+    [15.04, 18.22, "Liverpool, City and Arsenal fans party all week."],
+    [18.56, 20.14, "Shame about those easy points, though."],
+    [20.64, 24.38, "Old Trafford loses over a hundred million pounds in TV money."],
+    [24.72, 25.94, "Sponsors pay less."],
+    [26.38, 27.28, "And that leaking roof?"],
+    [27.68, 28.54, "Maybe next season."],
+    [28.90, 31.10, "But the real comedy is in the dressing room."],
+    [31.44, 32.24, "Debts pile up,"],
+    [32.56, 33.98, "pay cuts kick in, and"],
+    [34.16, 37.32, "\"I've loved this club since I was a kid\" dies overnight."],
+    [37.68, 38.80, "Everyone wants out."],
+    [39.22, 40.82, "Goodbye, Champions League anthem."],
+    [41.16, 43.88, "Hello, forty-six rainy Championship games."],
+    [44.28, 46.36, "Everyone says United will bounce straight back."],
+    [46.96, 50.08, "Leeds needed sixteen years to get back to the Premier League."],
+    [50.48, 51.92, "So if United go down:"],
+    [52.18, 52.88, "straight back up,"],
+    [53.24, 54.18, "or the next Leeds?"]
+  ]
+}

@@ -1,0 +1,591 @@
+{
+ "axes": "three.js: X right, Y up, +Z front; metres",
+ "character_height_assumed_m": 1.55,
+ "reused": [
+  "../united_v2/stamp_desk.glb",
+  "../united_v2/money_desk.glb"
+ ],
+ "canvas_texture": "flipY=false",
+ "assets": [
+  {
+   "file": "../common/relegation_stamp_desk.glb",
+   "bytes": 123420,
+   "size_xyz_three": [
+    0.76,
+    0.22,
+    0.48
+   ],
+   "bbox_min_three": [
+    -0.39,
+    0.0,
+    -0.24
+   ],
+   "bbox_max_three": [
+    0.37,
+    0.22,
+    0.24
+   ],
+   "origin": "(0,0,0) desk surface, centre",
+   "front": "+Z",
+   "triangles": 2254,
+   "non_manifold_edges": {},
+   "nodes": {
+    "relegation_stamp_desk": {
+     "parent": null,
+     "world": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "contract_card": {
+     "parent": "relegation_stamp_desk",
+     "world": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "text_surface_contract": {
+     "parent": "contract_card",
+     "world": [
+      0.0,
+      0.0153,
+      0.008
+     ]
+    },
+    "ink_base": {
+     "parent": "relegation_stamp_desk",
+     "world": [
+      -0.29,
+      0.0,
+      0.0
+     ]
+    },
+    "ink_lid": {
+     "parent": "relegation_stamp_desk",
+     "world": [
+      -0.29,
+      0.034,
+      -0.072
+     ]
+    },
+    "stamp_pivot": {
+     "parent": "relegation_stamp_desk",
+     "world": [
+      0.28,
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "pivot": {
+    "stamp_pivot": [
+     0.28,
+     0.0,
+     0.0
+    ],
+    "ink_lid": [
+     -0.29,
+     0.034,
+     -0.072
+    ],
+    "contract_card": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "moving_nodes": [
+    "stamp_pivot",
+    "ink_lid",
+    "contract_card"
+   ],
+   "text_surfaces": [
+    {
+     "node": "text_surface_contract",
+     "center": [
+      0.0,
+      0.0153,
+      0.008
+     ],
+     "normal": [
+      0,
+      1,
+      0
+     ],
+     "size_m": [
+      0.31,
+      0.41
+     ]
+    }
+   ],
+   "integration": "Origin = desk top. Put at y=0.72 on united_v2/stamp_desk.glb. Slam: move stamp_pivot over the card (x -> 0), y down to 0.016. ink_lid.rotation.x = -1.833 open, 0 closed."
+  },
+  {
+   "file": "../common/payroll_ledger_board.glb",
+   "bytes": 123448,
+   "size_xyz_three": [
+    1.915,
+    1.75,
+    0.55
+   ],
+   "bbox_min_three": [
+    -0.6,
+    0.0,
+    -0.125
+   ],
+   "bbox_max_three": [
+    1.315,
+    1.75,
+    0.425
+   ],
+   "origin": "(0,0,0) bottom, centre of main body",
+   "front": "+Z",
+   "triangles": 2210,
+   "non_manifold_edges": {},
+   "nodes": {
+    "payroll_ledger_board": {
+     "parent": null,
+     "world": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "ledger_body": {
+     "parent": "payroll_ledger_board",
+     "world": [
+      1.1,
+      0.72,
+      0.15
+     ]
+    },
+    "clip_pivot": {
+     "parent": "ledger_body",
+     "world": [
+      1.1,
+      0.75,
+      -0.09
+     ]
+    },
+    "tactics_board_frame": {
+     "parent": "payroll_ledger_board",
+     "world": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "text_surface_board": {
+     "parent": "tactics_board_frame",
+     "world": [
+      0.0,
+      1.15,
+      0.0006
+     ]
+    }
+   },
+   "pivot": {
+    "ledger_body": [
+     1.1,
+     0.72,
+     0.15
+    ],
+    "clip_pivot": [
+     1.1,
+     0.75,
+     -0.09
+    ],
+    "tactics_board_frame": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "moving_nodes": [
+    "ledger_body",
+    "clip_pivot",
+    "tactics_board_frame"
+   ],
+   "text_surfaces": [
+    {
+     "node": "text_surface_board",
+     "center": [
+      0.0,
+      1.15,
+      0.0006
+     ],
+     "normal": [
+      0,
+      0,
+      1
+     ],
+     "size_m": [
+      1.08,
+      1.08
+     ]
+    }
+   ],
+   "integration": "Board stands on floor. ledger_body rests at y=0.72: put united_v2/money_desk.glb at [1.10,0,0.15]. clip_pivot.rotation.x = -0.35 rad opens the clip, 0 closed."
+  },
+  {
+   "file": "newspaper_glass_frame.glb",
+   "bytes": 67220,
+   "size_xyz_three": [
+    1.15,
+    1.75,
+    0.28
+   ],
+   "bbox_min_three": [
+    -0.575,
+    0.0,
+    -0.14
+   ],
+   "bbox_max_three": [
+    0.575,
+    1.75,
+    0.14
+   ],
+   "origin": "(0,0,0) bottom, centre of main body",
+   "front": "+Z",
+   "triangles": 1034,
+   "non_manifold_edges": {},
+   "nodes": {
+    "newspaper_glass_frame": {
+     "parent": null,
+     "world": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "frame_body": {
+     "parent": "newspaper_glass_frame",
+     "world": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "text_surface_newspaper": {
+     "parent": "frame_body",
+     "world": [
+      0.0,
+      1.025,
+      -0.0145
+     ]
+    },
+    "shard_00": {
+     "parent": "newspaper_glass_frame",
+     "world": [
+      0.1639,
+      1.1858,
+      0.022
+     ]
+    },
+    "shard_01": {
+     "parent": "newspaper_glass_frame",
+     "world": [
+      0.0146,
+      1.2532,
+      0.022
+     ]
+    },
+    "shard_02": {
+     "parent": "newspaper_glass_frame",
+     "world": [
+      -0.1033,
+      1.1791,
+      0.022
+     ]
+    },
+    "shard_03": {
+     "parent": "newspaper_glass_frame",
+     "world": [
+      -0.0932,
+      1.0088,
+      0.022
+     ]
+    },
+    "shard_04": {
+     "parent": "newspaper_glass_frame",
+     "world": [
+      0.0402,
+      0.9525,
+      0.022
+     ]
+    },
+    "shard_05": {
+     "parent": "newspaper_glass_frame",
+     "world": [
+      0.1795,
+      1.0554,
+      0.022
+     ]
+    },
+    "shard_06": {
+     "parent": "newspaper_glass_frame",
+     "world": [
+      0.369,
+      1.4051,
+      0.022
+     ]
+    },
+    "shard_07": {
+     "parent": "newspaper_glass_frame",
+     "world": [
+      -0.0153,
+      1.5136,
+      0.022
+     ]
+    },
+    "shard_08": {
+     "parent": "newspaper_glass_frame",
+     "world": [
+      -0.3617,
+      1.3795,
+      0.022
+     ]
+    },
+    "shard_09": {
+     "parent": "newspaper_glass_frame",
+     "world": [
+      -0.3496,
+      0.7374,
+      0.022
+     ]
+    },
+    "shard_10": {
+     "parent": "newspaper_glass_frame",
+     "world": [
+      0.1504,
+      0.5917,
+      0.022
+     ]
+    },
+    "shard_11": {
+     "parent": "newspaper_glass_frame",
+     "world": [
+      0.3871,
+      0.9351,
+      0.022
+     ]
+    }
+   },
+   "pivot": {
+    "shard_00": [
+     0.1639,
+     1.1858,
+     0.022
+    ],
+    "shard_01": [
+     0.0146,
+     1.2532,
+     0.022
+    ],
+    "shard_02": [
+     -0.1033,
+     1.1791,
+     0.022
+    ],
+    "shard_03": [
+     -0.0932,
+     1.0088,
+     0.022
+    ],
+    "shard_04": [
+     0.0402,
+     0.9525,
+     0.022
+    ],
+    "shard_05": [
+     0.1795,
+     1.0554,
+     0.022
+    ],
+    "shard_06": [
+     0.369,
+     1.4051,
+     0.022
+    ],
+    "shard_07": [
+     -0.0153,
+     1.5136,
+     0.022
+    ],
+    "shard_08": [
+     -0.3617,
+     1.3795,
+     0.022
+    ],
+    "shard_09": [
+     -0.3496,
+     0.7374,
+     0.022
+    ],
+    "shard_10": [
+     0.1504,
+     0.5917,
+     0.022
+    ],
+    "shard_11": [
+     0.3871,
+     0.9351,
+     0.022
+    ]
+   },
+   "moving_nodes": [
+    "shard_00",
+    "shard_01",
+    "shard_02",
+    "shard_03",
+    "shard_04",
+    "shard_05",
+    "shard_06",
+    "shard_07",
+    "shard_08",
+    "shard_09",
+    "shard_10",
+    "shard_11"
+   ],
+   "text_surfaces": [
+    {
+     "node": "text_surface_newspaper",
+     "center": [
+      0.0,
+      1.025,
+      -0.0145
+     ],
+     "normal": [
+      0,
+      0,
+      1
+     ],
+     "size_m": [
+      1.04,
+      1.34
+     ]
+    }
+   ],
+   "integration": "Shards start assembled, pivot at own centre; fly toward +Z. M_glass: transparent=true, depthWrite=false, no ink shell. Faint seams may show before the break."
+  },
+  {
+   "file": "../common/stadium_jumbotron_board.glb",
+   "bytes": 632708,
+   "size_xyz_three": [
+    4.6,
+    2.597,
+    0.55
+   ],
+   "bbox_min_three": [
+    -2.3,
+    0.0015,
+    -0.275
+   ],
+   "bbox_max_three": [
+    2.3,
+    2.5985,
+    0.275
+   ],
+   "origin": "(0,0,0) bottom, centre of main body",
+   "front": "+Z",
+   "triangles": 12186,
+   "non_manifold_edges": {},
+   "nodes": {
+    "stadium_jumbotron_board": {
+     "parent": null,
+     "world": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "alert_bar_bottom": {
+     "parent": "stadium_jumbotron_board",
+     "world": [
+      0.0,
+      0.17,
+      0.19
+     ]
+    },
+    "alert_bar_top": {
+     "parent": "stadium_jumbotron_board",
+     "world": [
+      0.0,
+      2.43,
+      0.19
+     ]
+    },
+    "screen_cabinet": {
+     "parent": "stadium_jumbotron_board",
+     "world": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "text_surface_screen": {
+     "parent": "screen_cabinet",
+     "world": [
+      0.0,
+      1.3,
+      0.212
+     ]
+    },
+    "speaker_clusters": {
+     "parent": "stadium_jumbotron_board",
+     "world": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "truss_frame": {
+     "parent": "stadium_jumbotron_board",
+     "world": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "pivot": {
+    "alert_bar_top": [
+     0.0,
+     2.43,
+     0.19
+    ],
+    "alert_bar_bottom": [
+     0.0,
+     0.17,
+     0.19
+    ]
+   },
+   "moving_nodes": [
+    "alert_bar_top",
+    "alert_bar_bottom"
+   ],
+   "text_surfaces": [
+    {
+     "node": "text_surface_screen",
+     "center": [
+      0.0,
+      1.3,
+      0.212
+     ],
+     "normal": [
+      0,
+      0,
+      1
+     ],
+     "size_m": [
+      3.68,
+      1.9
+     ]
+    }
+   ],
+   "integration": "Origin = bottom centre; hang with root.position.y about 2.2, z behind the pitch. Recolour M_alert_top / M_alert_bottom (color + emissive)."
+  }
+ ]
+}

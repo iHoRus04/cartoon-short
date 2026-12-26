@@ -15,7 +15,7 @@ import { person } from './cast.js';
 await Promise.all([document.fonts.load('900 80px "DejaVu Sans"'), document.fonts.load('italic 34px "DejaVu Serif"')]);
 
 export { THREE, P };
-export const W = 1350, H = 2400;
+export const W = Math.round((window._VW || 1080) * 1.25), H = Math.round((window._VH || 1920) * 1.25);
 const canvas = document.getElementById('c');
 export const renderer = new THREE.WebGLRenderer({ canvas, antialias: false, preserveDrawingBuffer: true });
 renderer.setPixelRatio(1); renderer.setSize(W, H, false);

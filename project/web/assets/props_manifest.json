@@ -1,0 +1,413 @@
+{
+  "units": "meters",
+  "axes": "glTF Y up, front +Z",
+  "origin": "bottom center",
+  "props": {
+    "world_cup_trophy": {
+      "file": "world_cup_trophy.glb",
+      "root": "world_cup_trophy",
+      "size_gltf_xyz": [
+        0.6,
+        0.97,
+        0.571
+      ],
+      "bounds_blender_z_up": {
+        "min": [
+          -0.3,
+          -0.285,
+          0.0
+        ],
+        "max": [
+          0.3,
+          0.285,
+          0.97
+        ]
+      },
+      "triangles": 604,
+      "nodes": [
+        {
+          "name": "world_cup_trophy",
+          "parent": null,
+          "translation_gltf": [
+            0.0,
+            0.0,
+            -0.0
+          ]
+        }
+      ],
+      "intended_instances": 497,
+      "bytes": 40952
+    },
+    "giant_balance_scale": {
+      "file": "giant_balance_scale.glb",
+      "root": "giant_balance_scale",
+      "size_gltf_xyz": [
+        12.0,
+        7.65,
+        4.4
+      ],
+      "bounds_blender_z_up": {
+        "min": [
+          -6.0,
+          -2.2,
+          0.0
+        ],
+        "max": [
+          6.0,
+          2.2,
+          7.65
+        ]
+      },
+      "triangles": 1248,
+      "nodes": [
+        {
+          "name": "giant_balance_scale",
+          "parent": null,
+          "translation_gltf": [
+            0.0,
+            0.0,
+            -0.0
+          ]
+        },
+        {
+          "name": "pan_left",
+          "parent": "scale_pivot",
+          "translation_gltf": [
+            -4.2,
+            0.0,
+            -0.0
+          ]
+        },
+        {
+          "name": "pan_left_slot_1",
+          "parent": "pan_left",
+          "translation_gltf": [
+            -1.0,
+            -4.0,
+            -0.0
+          ]
+        },
+        {
+          "name": "pan_left_slot_2",
+          "parent": "pan_left",
+          "translation_gltf": [
+            0.0,
+            -4.0,
+            -0.0
+          ]
+        },
+        {
+          "name": "pan_left_slot_3",
+          "parent": "pan_left",
+          "translation_gltf": [
+            1.0,
+            -4.0,
+            -0.0
+          ]
+        },
+        {
+          "name": "pan_right",
+          "parent": "scale_pivot",
+          "translation_gltf": [
+            4.2,
+            0.0,
+            -0.0
+          ]
+        },
+        {
+          "name": "pan_right_slot_1",
+          "parent": "pan_right",
+          "translation_gltf": [
+            0.0,
+            -4.0,
+            -0.0
+          ]
+        },
+        {
+          "name": "scale_base",
+          "parent": "giant_balance_scale",
+          "translation_gltf": [
+            0.0,
+            0.0,
+            -0.0
+          ]
+        },
+        {
+          "name": "scale_beam",
+          "parent": "scale_pivot",
+          "translation_gltf": [
+            0.0,
+            0.0,
+            -0.0
+          ]
+        },
+        {
+          "name": "scale_pivot",
+          "parent": "giant_balance_scale",
+          "translation_gltf": [
+            0.0,
+            6.6,
+            -0.0
+          ]
+        }
+      ],
+      "animation": "Rotate scale_pivot about glTF Z; give pan_left and pan_right the opposite Z rotation to keep them level.",
+      "recommended_max_tilt_degrees": 15,
+      "pan_standing_diameter": 3.24,
+      "bytes": 69868
+    },
+    "shatter_slab_2022": {
+      "file": "shatter_slab_2022.glb",
+      "root": "shatter_slab_2022",
+      "size_gltf_xyz": [
+        6.4,
+        3.2,
+        0.78
+      ],
+      "bounds_blender_z_up": {
+        "min": [
+          -3.2,
+          -0.43,
+          0.0
+        ],
+        "max": [
+          3.2,
+          0.35,
+          3.2
+        ]
+      },
+      "triangles": 1384,
+      "nodes": [
+        {
+          "name": "shard_00",
+          "parent": "shatter_slab_2022",
+          "translation_gltf": [
+            -2.603,
+            0.474,
+            -0.0
+          ]
+        },
+        {
+          "name": "shard_01",
+          "parent": "shatter_slab_2022",
+          "translation_gltf": [
+            -1.454,
+            0.597,
+            -0.0
+          ]
+        },
+        {
+          "name": "shard_02",
+          "parent": "shatter_slab_2022",
+          "translation_gltf": [
+            -0.139,
+            0.677,
+            -0.0
+          ]
+        },
+        {
+          "name": "shard_03",
+          "parent": "shatter_slab_2022",
+          "translation_gltf": [
+            0.994,
+            0.727,
+            -0.0
+          ]
+        },
+        {
+          "name": "shard_04",
+          "parent": "shatter_slab_2022",
+          "translation_gltf": [
+            2.325,
+            0.659,
+            -0.0
+          ]
+        },
+        {
+          "name": "shard_05",
+          "parent": "shatter_slab_2022",
+          "translation_gltf": [
+            -2.379,
+            1.511,
+            -0.0
+          ]
+        },
+        {
+          "name": "shard_06",
+          "parent": "shatter_slab_2022",
+          "translation_gltf": [
+            -1.01,
+            1.542,
+            -0.0
+          ]
+        },
+        {
+          "name": "shard_07",
+          "parent": "shatter_slab_2022",
+          "translation_gltf": [
+            0.246,
+            1.754,
+            -0.0
+          ]
+        },
+        {
+          "name": "shard_08",
+          "parent": "shatter_slab_2022",
+          "translation_gltf": [
+            1.441,
+            1.735,
+            -0.0
+          ]
+        },
+        {
+          "name": "shard_09",
+          "parent": "shatter_slab_2022",
+          "translation_gltf": [
+            2.565,
+            1.587,
+            -0.0
+          ]
+        },
+        {
+          "name": "shard_10",
+          "parent": "shatter_slab_2022",
+          "translation_gltf": [
+            -2.624,
+            2.618,
+            -0.0
+          ]
+        },
+        {
+          "name": "shard_11",
+          "parent": "shatter_slab_2022",
+          "translation_gltf": [
+            -1.483,
+            2.505,
+            -0.0
+          ]
+        },
+        {
+          "name": "shard_12",
+          "parent": "shatter_slab_2022",
+          "translation_gltf": [
+            -0.218,
+            2.573,
+            -0.0
+          ]
+        },
+        {
+          "name": "shard_13",
+          "parent": "shatter_slab_2022",
+          "translation_gltf": [
+            1.007,
+            2.727,
+            -0.0
+          ]
+        },
+        {
+          "name": "shard_14",
+          "parent": "shatter_slab_2022",
+          "translation_gltf": [
+            2.381,
+            2.608,
+            -0.0
+          ]
+        },
+        {
+          "name": "shatter_slab_2022",
+          "parent": null,
+          "translation_gltf": [
+            0.0,
+            0.0,
+            -0.0
+          ]
+        }
+      ],
+      "lettering": "2022 • 16 GOALS",
+      "shard_count": 15,
+      "animation": "Shards start assembled; each pivots at its own centre.",
+      "bytes": 85776
+    },
+    "milestone_tower_goal": {
+      "file": "milestone_tower_goal.glb",
+      "root": "milestone_tower_goal",
+      "size_gltf_xyz": [
+        6.005,
+        10.31,
+        6.005
+      ],
+      "bounds_blender_z_up": {
+        "min": [
+          -3.003,
+          -3.003,
+          0.0
+        ],
+        "max": [
+          3.003,
+          3.003,
+          10.31
+        ]
+      },
+      "triangles": 920,
+      "nodes": [
+        {
+          "name": "goal_glow",
+          "parent": "milestone_tower_goal",
+          "translation_gltf": [
+            0.0,
+            8.72,
+            -0.0
+          ]
+        },
+        {
+          "name": "goal_net",
+          "parent": "goal_glow",
+          "translation_gltf": [
+            0.0,
+            0.0,
+            -0.0
+          ]
+        },
+        {
+          "name": "messi_anchor",
+          "parent": "messi_platform",
+          "translation_gltf": [
+            0.0,
+            0.0,
+            0.1
+          ]
+        },
+        {
+          "name": "messi_platform",
+          "parent": "milestone_tower_goal",
+          "translation_gltf": [
+            0.0,
+            3.0,
+            2.25
+          ]
+        },
+        {
+          "name": "milestone_tower_goal",
+          "parent": null,
+          "translation_gltf": [
+            0.0,
+            0.0,
+            -0.0
+          ]
+        },
+        {
+          "name": "tower_body",
+          "parent": "milestone_tower_goal",
+          "translation_gltf": [
+            0.0,
+            0.0,
+            -0.0
+          ]
+        }
+      ],
+      "platform_standing_height": 3.0,
+      "goal_deck_height": 8.72,
+      "bytes": 56232
+    }
+  }
+}

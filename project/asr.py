@@ -1,7 +1,8 @@
-import numpy as np, subprocess, sherpa_onnx, json
+import numpy as np, os, subprocess, sherpa_onnx, json
 sr=16000
 x=np.frombuffer(subprocess.run(['ffmpeg','-v','error','-i','voice.mp3','-f','f32le','-ac','1','-ar',str(sr),'-'],capture_output=True).stdout,dtype=np.float32).copy()
-d='asr/sherpa-onnx-whisper-base.en/base.en-'
+_here=os.path.dirname(os.path.abspath(__file__))
+d='asr/sherpa-onnx-whisper-base.en/base.en-' if os.path.exists('asr/sherpa-onnx-whisper-base.en/base.en-encoder.onnx') else os.path.join(_here,'asr','sherpa-onnx-whisper-base.en','base.en-')
 r=sherpa_onnx.OfflineRecognizer.from_whisper(encoder=d+'encoder.onnx',decoder=d+'decoder.onnx',tokens=d+'tokens.txt',num_threads=2)
 # cắt theo khoảng lặng
 h=int(.02*sr); e=np.array([np.sqrt(np.mean(x[i:i+h]**2)) for i in range(0,len(x)-h,h)])

@@ -1,0 +1,11 @@
+{
+  "metadata": {
+    "soundFile": "D:\\reborn-cartoon-short\\project\\episodes\\sir_alex_dna\\dlg1b.wav",
+    "duration": 0.56
+  },
+  "mouthCues": [
+    { "start": 0.00, "end": 0.06, "value": "X" },
+    { "start": 0.06, "end": 0.52, "value": "B" },
+    { "start": 0.52, "end": 0.56, "value": "X" }
+  ]
+}

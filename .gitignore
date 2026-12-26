@@ -12,6 +12,13 @@ project/tools/
 # Rendered & generated outputs
 project/frames/
 project/stills/
+**/frames/
+**/frames_16x9/
+**/stills/
+**/stills_16x9/
+**/asr/
+project/asr/
+*.tar.bz2
 *.mp4
 mix.wav
 project/mix.wav

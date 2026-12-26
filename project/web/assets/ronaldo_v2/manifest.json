@@ -1,0 +1,1338 @@
+{
+ "axes": "three.js: X right, Y up, +Z front; metres",
+ "character_height_assumed_m": 1.52,
+ "integration": [
+  "Load ./assets/ronaldo_v2/<file> with GLTFLoader.",
+  "If using toonPropMaterial, copy emissiveIntensity from the GLB material and skip the ink shell on canvas quads and goal_net.",
+  "Old GLBs in ./assets/ have a different scale and node layout: replace, do not mix."
+ ],
+ "assets": [
+  {
+   "file": "world_cup_trophy.glb",
+   "size_xyz_three": [
+    0.323,
+    0.622,
+    0.333
+   ],
+   "bbox_min_three": [
+    -0.162,
+    0.0,
+    -0.166
+   ],
+   "bbox_max_three": [
+    0.162,
+    0.622,
+    0.166
+   ],
+   "origin": "bottom centre (0,0,0)",
+   "front": "+Z",
+   "triangles": 492,
+   "non_manifold_edges": {},
+   "nodes": {
+    "world_cup_trophy": {
+     "parent": null,
+     "local": [
+      0.0,
+      0.0,
+      -0.0
+     ],
+     "world": [
+      0.0,
+      0.0,
+      -0.0
+     ]
+    }
+   },
+   "text_surfaces": [],
+   "moving_nodes": [],
+   "placement": "InstancedMesh x497: one InstancedMesh per primitive (one per material), shared matrices.",
+   "integration": "Single node, several materials. Rows spaced about 0.45 m; keep the front aisle clear for the podium.",
+   "bytes": 21080
+  },
+  {
+   "file": "counter_podium.glb",
+   "size_xyz_three": [
+    3.0,
+    1.011,
+    1.75
+   ],
+   "bbox_min_three": [
+    -1.5,
+    0.0,
+    -0.875
+   ],
+   "bbox_max_three": [
+    1.5,
+    1.011,
+    0.875
+   ],
+   "origin": "bottom centre (0,0,0)",
+   "front": "+Z",
+   "triangles": 1946,
+   "non_manifold_edges": {},
+   "nodes": {
+    "counter_podium": {
+     "parent": null,
+     "local": [
+      0.0,
+      0.0,
+      -0.0
+     ],
+     "world": [
+      0.0,
+      0.0,
+      -0.0
+     ]
+    },
+    "podium_body": {
+     "parent": "counter_podium",
+     "local": [
+      0.0,
+      0.0,
+      -0.0
+     ],
+     "world": [
+      0.0,
+      0.0,
+      -0.0
+     ]
+    },
+    "counter_screen": {
+     "parent": "counter_podium",
+     "local": [
+      0.0,
+      0.54,
+      0.715
+     ],
+     "world": [
+      0.0,
+      0.54,
+      0.715
+     ]
+    },
+    "ronaldo_anchor": {
+     "parent": "counter_podium",
+     "local": [
+      0.0,
+      1.011,
+      0.05
+     ],
+     "world": [
+      0.0,
+      1.011,
+      0.05
+     ]
+    }
+   },
+   "text_surfaces": [
+    {
+     "node": "counter_screen",
+     "center": [
+      0.0,
+      0.54,
+      0.715
+     ],
+     "normal": [
+      0,
+      0,
+      1
+     ],
+     "size_m": [
+      1.6,
+      0.42
+     ]
+    }
+   ],
+   "moving_nodes": [],
+   "placement": "set centre [0,0,0]",
+   "integration": "Character feet at ronaldo_anchor. Draw 992 / 1,000? / 0 on counter_screen with a CanvasTexture, flipY=false.",
+   "bytes": 57068
+  },
+  {
+   "file": "giant_balance_scale.glb",
+   "size_xyz_three": [
+    6.909,
+    5.12,
+    2.994
+   ],
+   "bbox_min_three": [
+    -3.455,
+    0.0,
+    -1.497
+   ],
+   "bbox_max_three": [
+    3.455,
+    5.12,
+    1.497
+   ],
+   "origin": "bottom centre (0,0,0)",
+   "front": "+Z",
+   "triangles": 4476,
+   "non_manifold_edges": {},
+   "nodes": {
+    "giant_balance_scale": {
+     "parent": null,
+     "local": [
+      0.0,
+      0.0,
+      -0.0
+     ],
+     "world": [
+      0.0,
+      0.0,
+      -0.0
+     ]
+    },
+    "scale_base": {
+     "parent": "giant_balance_scale",
+     "local": [
+      0.0,
+      0.0,
+      -0.0
+     ],
+     "world": [
+      0.0,
+      0.0,
+      -0.0
+     ]
+    },
+    "scale_pivot": {
+     "parent": "giant_balance_scale",
+     "local": [
+      0.0,
+      4.3,
+      -0.0
+     ],
+     "world": [
+      0.0,
+      4.3,
+      -0.0
+     ]
+    },
+    "scale_beam": {
+     "parent": "scale_pivot",
+     "local": [
+      0.0,
+      0.0,
+      -0.0
+     ],
+     "world": [
+      0.0,
+      4.3,
+      -0.0
+     ]
+    },
+    "pan_left": {
+     "parent": "scale_pivot",
+     "local": [
+      -2.2,
+      0.0,
+      -0.0
+     ],
+     "world": [
+      -2.2,
+      4.3,
+      -0.0
+     ]
+    },
+    "pan_left_slot_1": {
+     "parent": "pan_left",
+     "local": [
+      -0.74,
+      -2.694,
+      0.1
+     ],
+     "world": [
+      -2.94,
+      1.606,
+      0.1
+     ]
+    },
+    "pan_left_slot_2": {
+     "parent": "pan_left",
+     "local": [
+      0.0,
+      -2.694,
+      0.1
+     ],
+     "world": [
+      -2.2,
+      1.606,
+      0.1
+     ]
+    },
+    "pan_left_slot_3": {
+     "parent": "pan_left",
+     "local": [
+      0.74,
+      -2.694,
+      0.1
+     ],
+     "world": [
+      -1.46,
+      1.606,
+      0.1
+     ]
+    },
+    "pan_right": {
+     "parent": "scale_pivot",
+     "local": [
+      2.2,
+      0.0,
+      -0.0
+     ],
+     "world": [
+      2.2,
+      4.3,
+      -0.0
+     ]
+    },
+    "pan_right_slot_1": {
+     "parent": "pan_right",
+     "local": [
+      0.0,
+      -2.694,
+      0.1
+     ],
+     "world": [
+      2.2,
+      1.606,
+      0.1
+     ]
+    }
+   },
+   "text_surfaces": [],
+   "moving_nodes": [
+    "scale_pivot",
+    "pan_left",
+    "pan_right"
+   ],
+   "placement": "set centre [0,0,0]",
+   "integration": "scale_pivot.rotation.z = a; pan_left.rotation.z = pan_right.rotation.z = -a; |a| <= 12 deg. Positive a lowers the left pan. Characters follow pan slot world positions.",
+   "bytes": 132504
+  },
+  {
+   "file": "shatter_slab_2022.glb",
+   "size_xyz_three": [
+    5.1,
+    2.64,
+    1.25
+   ],
+   "bbox_min_three": [
+    -2.55,
+    0.0,
+    -0.625
+   ],
+   "bbox_max_three": [
+    2.55,
+    2.64,
+    0.625
+   ],
+   "origin": "bottom centre (0,0,0)",
+   "front": "+Z",
+   "triangles": 3072,
+   "non_manifold_edges": {},
+   "nodes": {
+    "shatter_slab_2022": {
+     "parent": null,
+     "local": [
+      0.0,
+      0.0,
+      -0.0
+     ],
+     "world": [
+      0.0,
+      0.0,
+      -0.0
+     ]
+    },
+    "slab_plinth": {
+     "parent": "shatter_slab_2022",
+     "local": [
+      0.0,
+      0.0,
+      -0.0
+     ],
+     "world": [
+      0.0,
+      0.0,
+      -0.0
+     ]
+    },
+    "shard_00": {
+     "parent": "shatter_slab_2022",
+     "local": [
+      -1.789,
+      0.688,
+      -0.0
+     ],
+     "world": [
+      -1.789,
+      0.688,
+      -0.0
+     ]
+    },
+    "shard_01": {
+     "parent": "shatter_slab_2022",
+     "local": [
+      -1.0,
+      0.775,
+      -0.0
+     ],
+     "world": [
+      -1.0,
+      0.775,
+      -0.0
+     ]
+    },
+    "shard_02": {
+     "parent": "shatter_slab_2022",
+     "local": [
+      -0.096,
+      0.821,
+      -0.0
+     ],
+     "world": [
+      -0.096,
+      0.821,
+      -0.0
+     ]
+    },
+    "shard_03": {
+     "parent": "shatter_slab_2022",
+     "local": [
+      0.683,
+      0.85,
+      -0.0
+     ],
+     "world": [
+      0.683,
+      0.85,
+      -0.0
+     ]
+    },
+    "shard_04": {
+     "parent": "shatter_slab_2022",
+     "local": [
+      1.598,
+      0.81,
+      -0.0
+     ],
+     "world": [
+      1.598,
+      0.81,
+      -0.0
+     ]
+    },
+    "shard_05": {
+     "parent": "shatter_slab_2022",
+     "local": [
+      -1.635,
+      1.438,
+      -0.0
+     ],
+     "world": [
+      -1.635,
+      1.438,
+      -0.0
+     ]
+    },
+    "shard_06": {
+     "parent": "shatter_slab_2022",
+     "local": [
+      -0.695,
+      1.456,
+      -0.0
+     ],
+     "world": [
+      -0.695,
+      1.456,
+      -0.0
+     ]
+    },
+    "shard_07": {
+     "parent": "shatter_slab_2022",
+     "local": [
+      0.169,
+      1.582,
+      -0.0
+     ],
+     "world": [
+      0.169,
+      1.582,
+      -0.0
+     ]
+    },
+    "shard_08": {
+     "parent": "shatter_slab_2022",
+     "local": [
+      0.99,
+      1.573,
+      -0.0
+     ],
+     "world": [
+      0.99,
+      1.573,
+      -0.0
+     ]
+    },
+    "shard_09": {
+     "parent": "shatter_slab_2022",
+     "local": [
+      1.765,
+      1.48,
+      -0.0
+     ],
+     "world": [
+      1.765,
+      1.48,
+      -0.0
+     ]
+    },
+    "shard_10": {
+     "parent": "shatter_slab_2022",
+     "local": [
+      -1.804,
+      2.229,
+      -0.0
+     ],
+     "world": [
+      -1.804,
+      2.229,
+      -0.0
+     ]
+    },
+    "shard_11": {
+     "parent": "shatter_slab_2022",
+     "local": [
+      -1.019,
+      2.149,
+      -0.0
+     ],
+     "world": [
+      -1.019,
+      2.149,
+      -0.0
+     ]
+    },
+    "shard_12": {
+     "parent": "shatter_slab_2022",
+     "local": [
+      -0.149,
+      2.188,
+      -0.0
+     ],
+     "world": [
+      -0.149,
+      2.188,
+      -0.0
+     ]
+    },
+    "shard_13": {
+     "parent": "shatter_slab_2022",
+     "local": [
+      0.694,
+      2.281,
+      -0.0
+     ],
+     "world": [
+      0.694,
+      2.281,
+      -0.0
+     ]
+    },
+    "shard_14": {
+     "parent": "shatter_slab_2022",
+     "local": [
+      1.637,
+      2.209,
+      -0.0
+     ],
+     "world": [
+      1.637,
+      2.209,
+      -0.0
+     ]
+    }
+   },
+   "text_surfaces": [],
+   "moving_nodes": [
+    "shard_00",
+    "shard_01",
+    "shard_02",
+    "shard_03",
+    "shard_04",
+    "shard_05",
+    "shard_06",
+    "shard_07",
+    "shard_08",
+    "shard_09",
+    "shard_10",
+    "shard_11",
+    "shard_12",
+    "shard_13",
+    "shard_14"
+   ],
+   "placement": "set centre [0,0,0]; slab_plinth stays still",
+   "integration": "Each shard pivots at its cell centre; tween position/rotation from the loaded values. Clamp y so shards do not sink below the floor.",
+   "bytes": 157432
+  },
+  {
+   "file": "record_ramps.glb",
+   "size_xyz_three": [
+    3.68,
+    1.58,
+    2.555
+   ],
+   "bbox_min_three": [
+    -1.84,
+    0.0,
+    -1.245
+   ],
+   "bbox_max_three": [
+    1.84,
+    1.58,
+    1.31
+   ],
+   "origin": "bottom centre (0,0,0)",
+   "front": "+Z",
+   "triangles": 9968,
+   "non_manifold_edges": {},
+   "nodes": {
+    "record_ramps": {
+     "parent": null,
+     "local": [
+      0.0,
+      0.0,
+      -0.0
+     ],
+     "world": [
+      0.0,
+      0.0,
+      -0.0
+     ]
+    },
+    "ramp_mbappe": {
+     "parent": "record_ramps",
+     "local": [
+      -0.95,
+      0.0,
+      -0.0
+     ],
+     "world": [
+      -0.95,
+      0.0,
+      -0.0
+     ]
+    },
+    "ramp_mbappe_steps": {
+     "parent": "ramp_mbappe",
+     "local": [
+      0.0,
+      0.0,
+      -0.0
+     ],
+     "world": [
+      -0.95,
+      0.0,
+      -0.0
+     ]
+    },
+    "year_label_mbappe_1": {
+     "parent": "ramp_mbappe",
+     "local": [
+      -0.24,
+      0.14,
+      1.246
+     ],
+     "world": [
+      -1.19,
+      0.14,
+      1.246
+     ]
+    },
+    "stand_mbappe_1": {
+     "parent": "ramp_mbappe",
+     "local": [
+      0.45,
+      0.32,
+      0.93
+     ],
+     "world": [
+      -0.5,
+      0.32,
+      0.93
+     ]
+    },
+    "year_label_mbappe_2": {
+     "parent": "ramp_mbappe",
+     "local": [
+      -0.24,
+      0.46,
+      0.626
+     ],
+     "world": [
+      -1.19,
+      0.46,
+      0.626
+     ]
+    },
+    "stand_mbappe_2": {
+     "parent": "ramp_mbappe",
+     "local": [
+      0.45,
+      0.64,
+      0.31
+     ],
+     "world": [
+      -0.5,
+      0.64,
+      0.31
+     ]
+    },
+    "year_label_mbappe_3": {
+     "parent": "ramp_mbappe",
+     "local": [
+      -0.24,
+      0.78,
+      0.006
+     ],
+     "world": [
+      -1.19,
+      0.78,
+      0.006
+     ]
+    },
+    "stand_mbappe_3": {
+     "parent": "ramp_mbappe",
+     "local": [
+      0.45,
+      0.96,
+      -0.31
+     ],
+     "world": [
+      -0.5,
+      0.96,
+      -0.31
+     ]
+    },
+    "year_label_mbappe_4": {
+     "parent": "ramp_mbappe",
+     "local": [
+      -0.24,
+      1.1,
+      -0.614
+     ],
+     "world": [
+      -1.19,
+      1.1,
+      -0.614
+     ]
+    },
+    "stand_mbappe_4": {
+     "parent": "ramp_mbappe",
+     "local": [
+      0.45,
+      1.28,
+      -0.93
+     ],
+     "world": [
+      -0.5,
+      1.28,
+      -0.93
+     ]
+    },
+    "ramp_haaland": {
+     "parent": "record_ramps",
+     "local": [
+      0.95,
+      0.0,
+      -0.0
+     ],
+     "world": [
+      0.95,
+      0.0,
+      -0.0
+     ]
+    },
+    "ramp_haaland_steps": {
+     "parent": "ramp_haaland",
+     "local": [
+      0.0,
+      0.0,
+      -0.0
+     ],
+     "world": [
+      0.95,
+      0.0,
+      -0.0
+     ]
+    },
+    "year_label_haaland_1": {
+     "parent": "ramp_haaland",
+     "local": [
+      0.24,
+      0.14,
+      1.246
+     ],
+     "world": [
+      1.19,
+      0.14,
+      1.246
+     ]
+    },
+    "stand_haaland_1": {
+     "parent": "ramp_haaland",
+     "local": [
+      -0.45,
+      0.32,
+      0.93
+     ],
+     "world": [
+      0.5,
+      0.32,
+      0.93
+     ]
+    },
+    "year_label_haaland_2": {
+     "parent": "ramp_haaland",
+     "local": [
+      0.24,
+      0.46,
+      0.626
+     ],
+     "world": [
+      1.19,
+      0.46,
+      0.626
+     ]
+    },
+    "stand_haaland_2": {
+     "parent": "ramp_haaland",
+     "local": [
+      -0.45,
+      0.64,
+      0.31
+     ],
+     "world": [
+      0.5,
+      0.64,
+      0.31
+     ]
+    },
+    "year_label_haaland_3": {
+     "parent": "ramp_haaland",
+     "local": [
+      0.24,
+      0.78,
+      0.006
+     ],
+     "world": [
+      1.19,
+      0.78,
+      0.006
+     ]
+    },
+    "stand_haaland_3": {
+     "parent": "ramp_haaland",
+     "local": [
+      -0.45,
+      0.96,
+      -0.31
+     ],
+     "world": [
+      0.5,
+      0.96,
+      -0.31
+     ]
+    },
+    "year_label_haaland_4": {
+     "parent": "ramp_haaland",
+     "local": [
+      0.24,
+      1.1,
+      -0.614
+     ],
+     "world": [
+      1.19,
+      1.1,
+      -0.614
+     ]
+    },
+    "stand_haaland_4": {
+     "parent": "ramp_haaland",
+     "local": [
+      -0.45,
+      1.28,
+      -0.93
+     ],
+     "world": [
+      0.5,
+      1.28,
+      -0.93
+     ]
+    }
+   },
+   "text_surfaces": [
+    {
+     "node": "year_label_mbappe_1",
+     "center": [
+      -1.19,
+      0.14,
+      1.246
+     ],
+     "normal": [
+      0,
+      0,
+      1
+     ],
+     "size_m": [
+      0.72,
+      0.2
+     ]
+    },
+    {
+     "node": "year_label_mbappe_2",
+     "center": [
+      -1.19,
+      0.46,
+      0.626
+     ],
+     "normal": [
+      0,
+      0,
+      1
+     ],
+     "size_m": [
+      0.72,
+      0.2
+     ]
+    },
+    {
+     "node": "year_label_mbappe_3",
+     "center": [
+      -1.19,
+      0.78,
+      0.006
+     ],
+     "normal": [
+      0,
+      0,
+      1
+     ],
+     "size_m": [
+      0.72,
+      0.2
+     ]
+    },
+    {
+     "node": "year_label_mbappe_4",
+     "center": [
+      -1.19,
+      1.1,
+      -0.614
+     ],
+     "normal": [
+      0,
+      0,
+      1
+     ],
+     "size_m": [
+      0.72,
+      0.2
+     ]
+    },
+    {
+     "node": "year_label_haaland_1",
+     "center": [
+      1.19,
+      0.14,
+      1.246
+     ],
+     "normal": [
+      0,
+      0,
+      1
+     ],
+     "size_m": [
+      0.72,
+      0.2
+     ]
+    },
+    {
+     "node": "year_label_haaland_2",
+     "center": [
+      1.19,
+      0.46,
+      0.626
+     ],
+     "normal": [
+      0,
+      0,
+      1
+     ],
+     "size_m": [
+      0.72,
+      0.2
+     ]
+    },
+    {
+     "node": "year_label_haaland_3",
+     "center": [
+      1.19,
+      0.78,
+      0.006
+     ],
+     "normal": [
+      0,
+      0,
+      1
+     ],
+     "size_m": [
+      0.72,
+      0.2
+     ]
+    },
+    {
+     "node": "year_label_haaland_4",
+     "center": [
+      1.19,
+      1.1,
+      -0.614
+     ],
+     "normal": [
+      0,
+      0,
+      1
+     ],
+     "size_m": [
+      0.72,
+      0.2
+     ]
+    }
+   ],
+   "moving_nodes": [
+    "ramp_mbappe",
+    "ramp_haaland"
+   ],
+   "placement": "set centre [0,0,0]",
+   "integration": "Step 1 is in front. Put Mbappe / Haaland at stand_<name>_<1..4>. Years are not modelled: draw them on year_label_* (flipY=false).",
+   "bytes": 275048
+  },
+  {
+   "file": "milestone_tower_goal.glb",
+   "size_xyz_three": [
+    3.788,
+    6.205,
+    4.444
+   ],
+   "bbox_min_three": [
+    -1.894,
+    0.0,
+    -1.894
+   ],
+   "bbox_max_three": [
+    1.894,
+    6.205,
+    2.55
+   ],
+   "origin": "bottom centre (0,0,0)",
+   "front": "+Z",
+   "triangles": 3536,
+   "non_manifold_edges": {},
+   "nodes": {
+    "milestone_tower_goal": {
+     "parent": null,
+     "local": [
+      0.0,
+      0.0,
+      -0.0
+     ],
+     "world": [
+      0.0,
+      0.0,
+      -0.0
+     ]
+    },
+    "tower_body": {
+     "parent": "milestone_tower_goal",
+     "local": [
+      0.0,
+      0.0,
+      -0.0
+     ],
+     "world": [
+      0.0,
+      0.0,
+      -0.0
+     ]
+    },
+    "messi_platform": {
+     "parent": "milestone_tower_goal",
+     "local": [
+      0.0,
+      0.9,
+      1.95
+     ],
+     "world": [
+      0.0,
+      0.9,
+      1.95
+     ]
+    },
+    "messi_anchor": {
+     "parent": "messi_platform",
+     "local": [
+      0.0,
+      0.0,
+      0.1
+     ],
+     "world": [
+      0.0,
+      0.9,
+      2.05
+     ]
+    },
+    "screen_937": {
+     "parent": "messi_platform",
+     "local": [
+      0.0,
+      -0.45,
+      0.512
+     ],
+     "world": [
+      0.0,
+      0.45,
+      2.462
+     ]
+    },
+    "screen_1000": {
+     "parent": "milestone_tower_goal",
+     "local": [
+      0.0,
+      3.5,
+      1.172
+     ],
+     "world": [
+      0.0,
+      3.5,
+      1.172
+     ]
+    },
+    "goal_frame": {
+     "parent": "milestone_tower_goal",
+     "local": [
+      0.0,
+      5.08,
+      -0.0
+     ],
+     "world": [
+      0.0,
+      5.08,
+      -0.0
+     ]
+    },
+    "goal_net": {
+     "parent": "goal_frame",
+     "local": [
+      0.0,
+      0.0,
+      -0.0
+     ],
+     "world": [
+      0.0,
+      5.08,
+      -0.0
+     ]
+    }
+   },
+   "text_surfaces": [
+    {
+     "node": "screen_937",
+     "center": [
+      0.0,
+      0.45,
+      2.462
+     ],
+     "normal": [
+      0,
+      0,
+      1
+     ],
+     "size_m": [
+      1.3,
+      0.44
+     ]
+    },
+    {
+     "node": "screen_1000",
+     "center": [
+      0.0,
+      3.5,
+      1.172
+     ],
+     "normal": [
+      0,
+      0,
+      1
+     ],
+     "size_m": [
+      1.5,
+      0.62
+     ]
+    }
+   ],
+   "moving_nodes": [],
+   "separate_nodes": [
+    "goal_frame",
+    "goal_net",
+    "messi_platform"
+   ],
+   "placement": "set centre [0,0,0]",
+   "integration": "Messi feet at messi_anchor. Draw 1,000 on screen_1000 and 937 on screen_937 (flipY=false).",
+   "bytes": 119024
+  }
+ ],
+ "preview_cameras": {
+  "scene1": {
+   "9x16": {
+    "position_three": [
+     0.0,
+     2.377,
+     7.825
+    ],
+    "target_three": [
+     0.0,
+     0.713,
+     -0.0
+    ],
+    "fov_vertical": 44
+   },
+   "16x9": {
+    "position_three": [
+     0.0,
+     1.96,
+     5.135
+    ],
+    "target_three": [
+     0.0,
+     0.868,
+     -0.0
+    ],
+    "fov_vertical": 44
+   }
+  },
+  "scene2": {
+   "9x16": {
+    "position_three": [
+     0.0,
+     3.635,
+     17.866
+    ],
+    "target_three": [
+     0.0,
+     1.441,
+     -0.0
+    ],
+    "fov_vertical": 44
+   },
+   "16x9": {
+    "position_three": [
+     0.0,
+     3.096,
+     10.174
+    ],
+    "target_three": [
+     0.0,
+     1.847,
+     -0.0
+    ],
+    "fov_vertical": 44
+   }
+  },
+  "scene3": {
+   "9x16": {
+    "position_three": [
+     0.0,
+     2.122,
+     12.655
+    ],
+    "target_three": [
+     0.0,
+     0.568,
+     -0.0
+    ],
+    "fov_vertical": 44
+   },
+   "16x9": {
+    "position_three": [
+     0.0,
+     1.633,
+     5.211
+    ],
+    "target_three": [
+     0.0,
+     0.993,
+     -0.0
+    ],
+    "fov_vertical": 44
+   }
+  },
+  "scene4": {
+   "9x16": {
+    "position_three": [
+     0.0,
+     3.468,
+     9.802
+    ],
+    "target_three": [
+     0.0,
+     0.471,
+     -0.0
+    ],
+    "fov_vertical": 44
+   },
+   "16x9": {
+    "position_three": [
+     0.0,
+     2.35,
+     5.499
+    ],
+    "target_three": [
+     0.0,
+     0.669,
+     -0.0
+    ],
+    "fov_vertical": 44
+   }
+  },
+  "scene5": {
+   "9x16": {
+    "position_three": [
+     0.0,
+     3.876,
+     12.873
+    ],
+    "target_three": [
+     0.0,
+     2.067,
+     -0.0
+    ],
+    "fov_vertical": 44
+   },
+   "16x9": {
+    "position_three": [
+     0.0,
+     3.876,
+     12.873
+    ],
+    "target_three": [
+     0.0,
+     2.067,
+     -0.0
+    ],
+    "fov_vertical": 44
+   }
+  }
+ }
+}

@@ -6,20 +6,31 @@ try:
 except ImportError:
     sf = None
 
-CFG = json.load(open('ep5_config.json', encoding='utf-8'))
+# ============================================================================
+# AUDIO MIX FOR STANDALONE EPISODE: "If United Go Down" (whatif_utd_config.json)
+# Strictly obeys prompt rules:
+# - CC0 local SFX first (project/sfx/ & D:\sfx-bank\free-sfx-library)
+# - FORBIDDEN: crowd/audience, laugh track, whoosh, rain/static noise, drums, real UCL anthem
+# - Music >= 18 dB quieter than voice (-19.2 dB RMS relative to active voice)
+# - Exact scene silence cuts + 2.500s silent black end card (54.3667 -> 56.8667s)
+# ============================================================================
+CFG = json.load(open('whatif_utd_config.json', encoding='utf-8'))
 sr = 44100
-N_FRAMES = CFG['n_frames']  # 2935 frames = 97.8333s @ 30fps (95.333s voice + 2.500s silent end card)
-END_CUT_S = CFG['end_card_start_s']  # 95.333s
+N_FRAMES = CFG['n_frames']           # 1706 frames = 56.8667s @ 30fps
+END_CUT_S = CFG['end_card_start_s']  # 54.3667s
 SFX_BANK = r'D:\sfx-bank\free-sfx-library'
 
-raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', CFG['voice_file'], '-f', 'f32le', '-ac', '1', '-ar', str(sr), '-'], capture_output=True).stdout
+raw = subprocess.run(
+    ['ffmpeg', '-v', 'error', '-i', CFG['voice_file'], '-f', 'f32le', '-ac', '1', '-ar', str(sr), '-'],
+    capture_output=True
+).stdout
 voice = np.frombuffer(raw, dtype=np.float32).astype(float)
 n = int(round(N_FRAMES / 30 * sr))
 voice = np.pad(voice, (0, max(0, n - len(voice))))[:n]
 
 fx = np.zeros(n)
 mus = np.zeros(n)
-amb = np.zeros(n)
+
 
 def put(b, t, y):
     i = max(0, int(t * sr))
@@ -28,11 +39,18 @@ def put(b, t, y):
     m = min(len(y), n - i)
     b[i:i + m] += y[:m]
 
+
 def norm(y, p):
     mx = np.max(np.abs(y)) if len(y) else 0
     return (y / mx * p) if mx > 1e-8 else y
 
-def fade_io(y, fi=.02, fo=.04):
+
+def mix2(a, wa, b, wb):
+    m = min(len(a), len(b))
+    return norm(a[:m], wa) + norm(b[:m], wb)
+
+
+def fade_io(y, fi=0.02, fo=0.04):
     if len(y) < 8:
         return y
     idx = np.arange(len(y))
@@ -40,15 +58,17 @@ def fade_io(y, fi=.02, fo=.04):
     e2 = np.minimum(1.0, (len(y) - idx) / max(1, int(fo * sr))) if fo > 0 else 1.0
     return y * np.minimum(e1, e2)
 
-def load_sfx(path, dur=None, fade=.03, ss=0.0, af=None):
+
+def load_sfx(path, dur=None, fade=0.03, ss=0.0, af=None):
     cmd = ['ffmpeg', '-v', 'error'] + (['-ss', str(ss)] if ss > 0 else []) + ['-i', path] + (['-t', str(dur)] if dur else [])
     if af:
         cmd += ['-af', af]
     cmd += ['-f', 'f32le', '-ac', '1', '-ar', str(sr), '-']
     y = np.frombuffer(subprocess.run(cmd, capture_output=True).stdout, dtype=np.float32).astype(float)
-    return fade_io(y, .01, fade) if fade else y
+    return fade_io(y, 0.01, fade) if fade else y
 
-def bank_sfx(rel, dur=None, fade=.03, ss=0.0, pitch=1.0, lp=None):
+
+def bank_sfx(rel, dur=None, fade=0.03, ss=0.0, pitch=1.0, lp=None):
     local_p = os.path.join('sfx', os.path.basename(rel))
     p = local_p if os.path.isfile(local_p) else os.path.join(SFX_BANK, rel.replace('/', os.sep))
     filters = []
@@ -58,6 +78,7 @@ def bank_sfx(rel, dur=None, fade=.03, ss=0.0, pitch=1.0, lp=None):
         filters.append(f"lowpass=f={int(lp)},lowpass=f={int(lp)}")
     af = ','.join(filters) if filters else None
     return load_sfx(p, dur, fade, ss, af=af)
+
 
 def loop_bed(y, total_dur, xfade=0.35):
     need = int(total_dur * sr)
@@ -73,209 +94,232 @@ def loop_bed(y, total_dur, xfade=0.35):
         pos += step
     return out[:need]
 
+
 def grms(y):
-    w = int(.4 * sr)
+    w = int(0.4 * sr)
     r = np.array([np.sqrt(np.mean(y[i:i + w] ** 2)) for i in range(0, len(y) - w, w)])
     r = r[r > 1e-4]
     if len(r) == 0:
         return 1e-3
-    r = r[r > r.mean() * .3]
+    r = r[r > r.mean() * 0.3]
     return np.sqrt(np.mean(r ** 2))
+
+
+def compose_regal_tapestop(dur_notes=1.25, dur_drop=0.65):
+    """
+    Scene 5 special effect requested by script:
+    'vài nốt nhạc tự soạn rồi kéo tụt kiểu tape stop'
+    Original 3-chord warm brass/organ motif (NOT the real UCL anthem!),
+    followed by a smooth tape-stop pitch/speed collapse to zero.
+    """
+    tot = int((dur_notes + dur_drop) * sr)
+    t = np.arange(tot) / sr
+    # Phase integration with tape-stop speed curve: speed = 1.0 during notes, drops to 0.08 over dur_drop
+    speed = np.ones(tot)
+    n0 = int(dur_notes * sr)
+    u = np.linspace(0.0, 1.0, tot - n0)
+    speed[n0:] = np.maximum(0.06, (1.0 - u) ** 2.2)
+    tau = np.cumsum(speed) / sr
+
+    # Original 3-step rising minor-to-major cadence (D4-F4-A4 -> E4-G4-C5 -> F4-A4-D5) that stalls mid-chord!
+    chords = [
+        (0.00, 0.42, [293.66, 349.23, 440.00]),
+        (0.40, 0.82, [329.63, 392.00, 523.25]),
+        (0.80, 2.20, [349.23, 440.00, 587.33]),
+    ]
+    sig = np.zeros(tot)
+    for c0, c1, freqs in chords:
+        mask = (tau >= c0) & (tau < c1)
+        if not np.any(mask):
+            continue
+        lt = tau[mask] - c0
+        env = np.minimum(1.0, lt / 0.04) * np.minimum(1.0, (c1 - tau[mask]) / 0.06)
+        chord_y = np.zeros(np.sum(mask))
+        for f0 in freqs:
+            ph = 2 * np.pi * f0 * tau[mask]
+            # Warm filtered pipe-organ / brass harmonics (clean, zero noise)
+            chord_y += 0.60 * np.sin(ph) + 0.26 * np.sin(2 * ph) + 0.10 * np.sin(3 * ph)
+        sig[mask] += chord_y * env
+
+    # Amplitude drops out cleanly at the end of the tape-stop
+    amp_env = np.ones(tot)
+    amp_env[n0:] = (1.0 - u ** 1.8)
+    return fade_io(sig * amp_env, 0.03, 0.05)
+
 
 pk = np.max(np.abs(voice))
 v_rms = grms(voice)
 
-# ==================== REAL CC0 SAMPLES FROM D:\sfx-bank\free-sfx-library ====================
-s_shutter1   = bank_sfx('sounds/soundkit/sfx/camera-shutter-snap.wav', dur=0.14)
-s_shutter2   = bank_sfx('sounds/jinglescript-sfx/camera-shutter.wav', dur=0.12)
-s_boom_drop  = bank_sfx('sounds/sfx-kit/booms-and-bass/boom-drop-strong.wav')
-s_bass_sub   = bank_sfx('sounds/sfx-kit/booms-and-bass/bass-sub-drop-medium.wav')
-s_boom_hit   = bank_sfx('sounds/sfx-kit/booms-and-bass/boom-hit-strong.wav')
-s_riser_1s   = bank_sfx('sounds/sfx-kit/risers-and-fallers/riser-1s-strong.wav', dur=1.08)
-s_braam      = bank_sfx('sounds/soundkit/sfx/cinematic-braam.wav', dur=2.25)
-s_braam_aggr = bank_sfx('sounds/soundkit/sfx/aggressive-braam.wav', dur=2.05)
+# ==================== LOAD REAL CC0 SAMPLES ====================
+# Scene 1: short siren/buzzer + low thud & nameplate crack
+s_siren      = bank_sfx('sounds/plinkfx/alert/siren-1.wav', dur=0.58, fade=0.08, lp=2600)
+s_buzzer     = bank_sfx('sounds/soundkit/sfx/sports-buzzer.wav', dur=0.44, fade=0.08, lp=1800)
+s_thud_deep  = bank_sfx('sounds/sfx-kit/impacts/impact-deep-hard.wav', dur=0.55, lp=1600)
+s_thud_wood  = bank_sfx('sounds/plinkfx/world/thud-1.wav', lp=1900)
+s_crack1     = bank_sfx('sounds/sound-cc0/cracker1.wav', dur=0.38, lp=3600)
+s_wood_crack = bank_sfx('sounds/lavender-cc0-sounds/100-CC0-wood-metal-SFX/wood_slam_01.ogg', dur=0.42)
 
-s_phone_vib  = bank_sfx('sounds/sfx-kit/phone/phone-vibrate-table.wav', dur=0.95)
-s_phone_msg  = bank_sfx('sounds/sfx-kit/notifications/notification-message-in-clear.wav', dur=0.55)
-s_whistle    = bank_sfx('sounds/Whistle 2.wav', dur=0.38, fade=0.05)
-s_whistle_ft = bank_sfx('sounds/Whistle 3.wav', dur=0.45, fade=0.06)
+# Scene 2: champagne cork pop + single coin drop & "ting"
+s_cork_pop   = bank_sfx('sounds/soundkit/sfx/champagne-cork-pop.wav', dur=0.52)
+s_coin_drop  = bank_sfx('sounds/sfx-kit/money/money-coin-drop.wav', dur=0.65)
+s_glass_ting = bank_sfx('sounds/soundkit/sfx/glass-ding.wav', dur=0.55)
 
-s_drum_big   = bank_sfx('sounds/sfx-kit/cinematic-hits/cinematic-drum-big.wav', lp=2600)
-s_drum_mass  = bank_sfx('sounds/sfx-kit/cinematic-hits/cinematic-drum-massive.wav', lp=2400)
-s_stomp      = bank_sfx('sounds/plinkfx/hit/stomp-2.ogg', lp=1800)
-s_metal_big  = bank_sfx('sounds/cinematic-metal-big.wav', dur=1.10)
-s_metal_slam = bank_sfx('sounds/lavender-cc0-sounds/100-CC0-wood-metal-SFX/metal_slam_01.ogg', dur=0.75)
-s_heartbeat  = bank_sfx('sounds/heartbeat-1.wav', dur=0.68, lp=900)
-s_grass1     = bank_sfx('sounds/plinkfx/footstep/step-grass-1.wav', lp=2600)
-s_grass2     = bank_sfx('sounds/plinkfx/footstep/step-grass-2.wav', lp=2600)
-s_slide_fab  = bank_sfx('sounds/sfx-kit/foley/foley-fabric-slide.wav', dur=0.42, lp=2400)
+# Scene 3: money counter notes + sparse water drops + rubber stamp
+s_money_note = bank_sfx('sounds/sfx-kit/money/money-notes.wav', dur=0.14, ss=0.05, fade=0.03)
+s_riffle     = bank_sfx('sounds/lavender-cc0-sounds/bb - Books Paper Writing (Jan 2021)/Riffle Pages 2.wav', dur=0.85, fade=0.08)
+s_drip1      = bank_sfx('sounds/plinkfx/world/water-drop-1.wav', dur=0.45)
+s_drip2      = bank_sfx('sounds/plinkfx/world/water-drop-2.wav', dur=0.45)
+s_drip3      = bank_sfx('sounds/plinkfx/world/water-drop-3.wav', dur=0.45)
+s_stamp_desk = bank_sfx('sounds/jinglescript-sfx/book-place.wav', dur=0.35)
 
-def put_goal_sfx(t_kick, t_net, pitch=1.0, lp=2200, level=1.0):
-    """Layered, warm low-passed kick + deep punch + net thud with per-goal pitch shift."""
-    k1 = bank_sfx('sounds/plinkfx/hit/kick-2.wav', pitch=pitch, lp=lp)
-    k2 = bank_sfx('sounds/sfx-kit/impacts/impact-deep-hard.wav', dur=0.45, pitch=pitch * 0.96, lp=lp - 300)
-    k3 = bank_sfx('sounds/lavender-cc0-sounds/kenney_impactsounds/Audio/impactPunch_heavy_002.ogg', pitch=pitch, lp=lp)
-    n1 = bank_sfx('sounds/jinglescript-sfx/cloth-2.wav', pitch=pitch * 0.95, lp=lp + 300)
-    n2 = bank_sfx('sounds/plinkfx/world/thud-1.wav', pitch=pitch, lp=lp)
-    put(fx, t_kick,        norm(k1, 0.30 * level * pk))
-    put(fx, t_kick + 0.01, norm(k2, 0.28 * level * pk))
-    put(fx, t_kick + 0.01, norm(k3, 0.20 * level * pk))
-    put(fx, t_net,         norm(n1, 0.26 * level * pk))
-    put(fx, t_net + 0.01,  norm(n2, 0.26 * level * pk))
+# Scene 4: glass shatter + heavy block impact + urgent phone ringtones
+s_glass_brk1 = bank_sfx('sounds/plinkfx/world/glass-break-1.wav', dur=0.70)
+s_glass_brk2 = bank_sfx('sounds/plinkfx/world/glass-break-3.wav', dur=0.72)
+s_glass_hvy  = bank_sfx('sounds/lavender-cc0-sounds/kenney_impactsounds/Audio/impactGlass_heavy_001.ogg')
+s_ring_mod   = bank_sfx('sounds/sfx-kit/phone/phone-ring-modern.wav', dur=1.45, fade=0.10, lp=3400)
+s_ring_cls   = bank_sfx('sounds/sfx-kit/phone/phone-ring-classic.wav', dur=1.35, fade=0.10, lp=3100)
+s_phone_vib  = bank_sfx('sounds/sfx-kit/phone/phone-vibrate-table.wav', dur=0.85, fade=0.08)
 
-# ==================== 1. LOW MUFFLED STADIUM RUMBLE (-30 dB, HIGH-CUT, ZERO CLAP HISS/CHEERING) ====================
-# Double low-pass at 210 Hz isolates warm stadium bowl bass rumble from crowd-applause + bass-rumble
-stad_a = bank_sfx('sounds/soundkit/sfx/stadium-crowd-applause.wav', dur=4.8, ss=0.6, lp=210)
-stad_b = bank_sfx('sounds/sfx-kit/booms-and-bass/bass-rumble-long.wav', dur=4.2, lp=175)
-stad_unit = norm(stad_a, 0.72) + norm(stad_b[:len(stad_a)] if len(stad_b) >= len(stad_a) else np.pad(stad_b, (0, len(stad_a) - len(stad_b))), 0.45)
-stad_bed = loop_bed(stad_unit, 73.84 - 6.15, xfade=0.45)
-put(amb, 6.15, fade_io(stad_bed, 0.85, 0.04))
-amb *= v_rms * 10 ** (-30.0 / 20) / grms(amb)
+# Scene 5B: heavy red stamp slam
+s_boom_hit   = bank_sfx('sounds/sfx-kit/booms-and-bass/boom-hit-strong.wav', dur=0.75, lp=1500)
+s_wood_hvy   = bank_sfx('sounds/lavender-cc0-sounds/100-CC0-wood-metal-SFX/wood_slam_04.ogg', dur=0.48)
 
-# ==================== 2. DIEGETIC & CINEMATIC SFX (NEW POLISHED TIMING) ====================
-# Scene 1 (0.00 - 6.15s): Sub-bass boom at 0:00 opening shirt hold + crisp shutter clicks
-put(fx, 0.04, norm(s_boom_drop, 0.36 * pk))
-put(fx, 0.05, norm(s_bass_sub,  0.30 * pk))
-put(fx, 0.95, norm(s_shutter1,  0.18 * pk))
-put(fx, 2.02, norm(s_bass_sub,  0.26 * pk))
-put(fx, 3.45, norm(s_shutter1,  0.18 * pk))
-put(fx, 4.75, norm(s_shutter2,  0.16 * pk))
+# ==================== 1. DIEGETIC FOLEY & ACTION ACCENTS ====================
+# SCENE 1 (0.00 - 13.06s): Short red siren/buzzer at start -> 0.25s silence (1.91-2.16s) -> low thud + nameplate crack (2.18s)
+put(fx, 0.04, norm(s_siren,      0.19 * pk))
+put(fx, 0.05, norm(s_buzzer,     0.15 * pk))
+put(fx, 2.18, norm(s_thud_deep,  0.32 * pk))
+put(fx, 2.18, norm(s_thud_wood,  0.25 * pk))
+put(fx, 2.20, norm(s_crack1,     0.22 * pk))
+put(fx, 2.21, norm(s_wood_crack, 0.20 * pk))
 
-# Scene 2 (6.15 - 20.32s): 2 thick varied-pitch goals for Ronaldo's brace (16.05s & 16.90s)
-put_goal_sfx(16.05, 16.24, pitch=0.96, lp=2300, level=0.95)
-put_goal_sfx(16.90, 17.09, pitch=1.03, lp=2300, level=1.00)
+# SCENE 2 (13.06 - 20.40s): Champagne cork pop (13.48s) -> single "ting" when last coin drops (18.98s)
+put(fx, 13.48, norm(s_cork_pop,   0.30 * pk))
+put(fx, 19.16, norm(s_coin_drop,  0.24 * pk))
+put(fx, 19.18, norm(s_glass_ting, 0.22 * pk))
 
-# Scene 3 (20.32 - 34.00s): Red card bass thump (30.02s) -> Whistle -5 dB shifted cleanly into 31.42s pause after "Straight red for Real."
-put(fx, 30.02, norm(s_boom_hit, 0.28 * pk))
-put(fx, 31.42, norm(s_whistle,  0.18 * pk))
+# SCENE 3 (20.40 - 28.72s): Money counter slowing down (20.65 -> 24.15s) -> sparse water drops -> stamp thud (27.72s)
+put(fx, 20.62, norm(s_riffle, 0.16 * pk))
+mc_t = 20.68
+mc_dt = 0.075
+while mc_t < 24.05:
+    p_shift = max(0.80, 1.04 - (mc_t - 20.68) * 0.07)
+    note_tick = bank_sfx('sounds/sfx-kit/money/money-notes.wav', dur=0.11, ss=0.04, fade=0.025, pitch=p_shift, lp=3200)
+    put(fx, mc_t, norm(note_tick, 0.14 * pk))
+    mc_t += mc_dt
+    mc_dt *= 1.16  # progressively slows down to a stall!
 
-# Scene 4 (34.00 - 52.50s): ~1s Riser -> Heavy Bass Drop on "shatter" (35.25s) -> Goal 2-1 (42.10->43.00s) -> Goal 2-2 (47.90->48.95s)
-put(fx, 34.20, norm(s_riser_1s,  0.24 * pk))
-put(fx, 35.25, norm(s_boom_drop, 0.38 * pk))
-put(fx, 35.25, norm(s_bass_sub,  0.35 * pk))
+for dt_idx, drip_t in enumerate([25.96, 26.74, 27.38, 28.28]):
+    d_smp = [s_drip1, s_drip2, s_drip3][dt_idx % 3]
+    put(fx, drip_t, norm(d_smp, 0.20 * pk))
 
-put_goal_sfx(42.10, 43.00, pitch=0.92, lp=2200, level=1.00)
-put(fx, 43.02, norm(s_drum_big, 0.24 * pk))
-put_goal_sfx(48.22, 49.02, pitch=1.06, lp=2400, level=1.02)
-put(fx, 49.04, norm(s_drum_big, 0.26 * pk))
+put(fx, 27.72, norm(s_stamp_desk, 0.26 * pk))
+put(fx, 27.72, norm(s_thud_wood,  0.24 * pk))
 
-# Scene 5 (52.50 - 68.98s): Crossbar clang (55.00s) -> Heartbeat (56.9->63.4s) -> Grass slides (1:00, 1:05) -> 3-2 Goal + EPIC BRAAM (67.00s) -> Whistle (68.73s)
-put(fx, 55.00, norm(s_metal_slam, 0.36 * pk))
-put(fx, 55.01, norm(s_metal_big,  0.30 * pk))
-put(fx, 55.02, norm(s_boom_hit,   0.24 * pk))
+# SCENE 4 (28.72 - 39.02s): DEBT block thud (31.65s) -> 0.5s music cut (32.25-32.75s) -> PAY CUT + glass shatter (32.75s) -> urgent phone ringtones
+put(fx, 31.65, norm(s_thud_deep,  0.24 * pk))
+put(fx, 32.75, norm(s_thud_deep,  0.30 * pk))
+put(fx, 32.75, norm(s_glass_brk1, 0.30 * pk))
+put(fx, 32.77, norm(s_glass_brk2, 0.26 * pk))
+put(fx, 32.78, norm(s_glass_hvy,  0.24 * pk))
 
-for ht in [56.90, 57.85, 58.75, 59.60, 60.40, 61.15, 61.85, 62.50, 63.15]:
-    put(fx, ht, norm(s_heartbeat, 0.24 * pk))
+# Urgent overlapping phone ringtones as the 4 players leave (34.30 -> 38.40s)
+put(fx, 34.30, norm(s_ring_mod,  0.18 * pk))
+put(fx, 35.10, norm(s_ring_cls,  0.17 * pk))
+put(fx, 35.90, norm(s_ring_mod,  0.18 * pk))
+put(fx, 36.68, norm(s_phone_vib, 0.19 * pk))
+put(fx, 36.75, norm(s_ring_cls,  0.17 * pk))
 
-# Grass rustle SFX on slide tackles (~1:00 and ~1:04-1:05)
-for gt in [59.88, 60.22, 63.82, 64.55]:
-    put(fx, gt,        norm(s_grass1 if gt < 61 else s_grass2, 0.16 * pk))
-    put(fx, gt + 0.04, norm(s_slide_fab, 0.15 * pk))
+# SCENE 5 (39.02 - 50.28s): Custom-composed regal notes + tape-stop pitch drop (39.15s), ZERO rain noise, heavy stamp slam (47.42s)
+s_tapestop = compose_regal_tapestop(dur_notes=1.18, dur_drop=0.68)
+put(fx, 39.14, norm(s_tapestop, 0.22 * pk))
 
-# 3-2 Winner (1:07 = 67.00s): deepest kick/net + Epic Braam + Sub-Bass Boom + Massive Drum -> Full-time Whistle -5 dB in 68.73s pause!
-put_goal_sfx(66.15, 67.00, pitch=0.88, lp=2100, level=0.88)
-put(fx, 67.00, norm(s_boom_drop,  0.30 * pk))
-put(fx, 67.00, norm(s_bass_sub,   0.28 * pk))
-put(fx, 67.00, norm(s_drum_mass,  0.24 * pk))
-put(fx, 67.02, norm(s_braam,      0.24 * pk))
-put(fx, 67.04, norm(s_braam_aggr, 0.16 * pk))
-put(fx, 68.73, norm(s_whistle_ft, 0.17 * pk))
+put(fx, 47.42, norm(s_boom_hit,   0.31 * pk))
+put(fx, 47.42, norm(s_thud_deep,  0.28 * pk))
+put(fx, 47.43, norm(s_wood_hvy,   0.25 * pk))
+put(fx, 47.44, norm(s_stamp_desk, 0.22 * pk))
 
-# Scene 6 (68.98 - 82.74s): 4 crisp shutters -6 dB softer spaced AFTER "high" (78.58s) BEFORE "Behind you" (79.12s) + Ronaldo fall bass
-for st_idx, st_t in enumerate([78.58, 78.73, 78.88, 79.00]):
-    put(fx, st_t, norm(s_shutter1 if st_idx % 2 == 0 else s_shutter2, 0.13 * pk))
-put(fx, 80.04, norm(s_bass_sub, 0.28 * pk))
+# ==================== 2. DRUMLESS MUSIC BEDS (>= 18 dB BELOW VOICE, EXACT CUTS & SWELL) ====================
+# Scene 1A (0.35 - 1.91s) -> 0.25s silence cut (1.91 - 2.16s) -> Scene 1B (2.22 - 13.04s)
+m_s1a = bank_sfx('sounds/redeclipse-ambience/ominous.ogg', dur=1.56, ss=1.0, fade=0.03, lp=850)
+put(mus, 0.35, fade_io(norm(m_s1a, 0.80), 0.18, 0.03))
 
-# Scene 7 (82.74 - 95.333s): 0.4s silence -> Phone buzz (84.26s) & chime (85.28s) -> Sub-bass boom on "World Cup 2014" (85.80s)
-put(fx, 84.26, norm(s_phone_vib, 0.30 * pk))
-put(fx, 85.28, norm(s_phone_msg, 0.24 * pk))
-put(fx, 85.80, norm(s_boom_drop, 0.34 * pk))
-put(fx, 85.80, norm(s_bass_sub,  0.32 * pk))
+dur_1b = 13.04 - 2.22
+m_s1b_om  = bank_sfx('sounds/redeclipse-ambience/ominous.ogg', dur=dur_1b, ss=3.0, fade=0.04, lp=920)
+m_s1b_pad = bank_sfx('sounds/soundkit/music-beds/cinematic-synth-pad.mp3', dur=dur_1b, ss=4.0, fade=0.04, lp=1200)
+put(mus, 2.22, fade_io(mix2(m_s1b_om, 0.80, m_s1b_pad, 0.65), 0.12, 0.04))
 
-# ==================== 3. THREE-PHASE BGM (-16.5 dB BELOW VOICE, ZERO SOFT PIANO!) ====================
-# Phase 1 (0.00 - 33.50s): Dark ominous cello/drone pulse swelling heaviest on CR7 brace (16-18.5s) & Red Card (30-33.4s)
-dur1 = 33.50
-p1_om  = bank_sfx('sounds/redeclipse-ambience/ominous.ogg', dur=dur1, fade=0.04, ss=0.5, lp=720)
-p1_ins = bank_sfx('sounds/soundkit/music-beds/insistent.mp3', dur=dur1, fade=0.04, ss=4.0, lp=980)
-p1_dr  = loop_bed(bank_sfx('sounds/plinkfx/horror/dread-drone-1.wav', lp=550), dur1, xfade=0.35)
-p1_mix = norm(p1_om, 0.75) + norm(p1_ins[:len(p1_om)], 0.55) + norm(p1_dr[:len(p1_om)], 0.45)
-t1 = np.arange(len(p1_mix)) / sr
-env1 = 0.85 + 0.45 * np.exp(-((t1 - 17.2) / 1.8) ** 2) + 0.50 * np.exp(-((t1 - 31.4) / 1.8) ** 2)
-put(mus, 0.00, fade_io(p1_mix * env1, 0.15, 0.45))
+# Scene 2: Music CUTS on entry (13.06 - 13.85s), light drumless arp pad during rival party (13.85 - 18.25s), cuts for coin ting!
+dur_2 = 18.25 - 13.85
+m_s2 = bank_sfx('sounds/soundkit/music-beds/ambient-arp-pad.mp3', dur=dur_2, ss=2.0, fade=0.06, lp=1800)
+put(mus, 13.85, fade_io(norm(m_s2, 0.72), 0.25, 0.10))
 
-# Phase 2A (35.25 - 50.00s): Full orchestral strings climax (ss=80s, NO piano!) + driving trailer drum hits
-dur2a = 50.00 - 35.25
-p2a_orc = bank_sfx('sounds/soundkit/music-beds/orchestral-ending.mp3', dur=dur2a, fade=0.06, ss=80.0)
-p2a_ins = bank_sfx('sounds/soundkit/music-beds/insistent.mp3', dur=dur2a, fade=0.06, ss=25.0)
-put(mus, 35.25, fade_io(norm(p2a_orc, 0.95) + norm(p2a_ins[:len(p2a_orc)], 0.60), 0.08, 0.18))
-for dt in np.arange(35.30, 49.70, 0.58):
-    put(mus, dt, norm(s_stomp, 0.58))
-for dt in [35.30, 38.20, 41.10, 44.00, 46.90]:
-    put(mus, dt, norm(s_drum_big, 0.65))
+# Scene 3 (20.48 - 28.70s): Cold dark piano/pad underscore
+dur_3 = 28.70 - 20.48
+m_s3_pno = bank_sfx('sounds/soundkit/music-beds/emotional-piano.mp3', dur=dur_3, ss=6.0, fade=0.05, lp=1500)
+m_s3_dr  = loop_bed(bank_sfx('sounds/plinkfx/horror/dread-drone-1.wav', lp=560), dur_3, xfade=0.35)
+put(mus, 20.48, fade_io(mix2(m_s3_pno, 0.70, m_s3_dr, 0.45), 0.22, 0.06))
 
-# Phase 2B (50.00 - 52.48s): Drums CUT cleanly for Mourinho cold stare -> cold low ominous drone ONLY!
-dur2b = 52.48 - 50.00
-p2b_dr = bank_sfx('sounds/plinkfx/horror/dread-drone-2.wav', dur=dur2b, fade=0.04, lp=520)
-p2b_om = bank_sfx('sounds/redeclipse-ambience/ominous.ogg', dur=dur2b, fade=0.04, ss=14.0, lp=620)
-put(mus, 50.00, fade_io(norm(p2b_dr, 0.65) + norm(p2b_om[:len(p2b_dr)], 0.55), 0.10, 0.08))
+# Scene 4A (28.78 - 32.25s) -> 0.50s silence cut (32.25 - 32.75s) -> Scene 4B (32.85 - 38.98s)
+dur_4a = 32.25 - 28.78
+m_s4a = bank_sfx('sounds/redeclipse-ambience/ominous.ogg', dur=dur_4a, ss=10.0, fade=0.03, lp=880)
+put(mus, 28.78, fade_io(norm(m_s4a, 0.82), 0.15, 0.03))
 
-# Phase 2C (52.50 - 63.94s): Driving climax trailer drums + orchestral strings up to 0.30s silence cut before "One shoulder drop"
-dur2c = 63.94 - 52.50
-p2c_orc = bank_sfx('sounds/soundkit/music-beds/orchestral-ending.mp3', dur=dur2c, fade=0.03, ss=96.0)
-p2c_ins = bank_sfx('sounds/soundkit/music-beds/insistent.mp3', dur=dur2c, fade=0.03, ss=48.0)
-put(mus, 52.50, fade_io(norm(p2c_orc, 0.95) + norm(p2c_ins[:len(p2c_orc)], 0.65), 0.12, 0.03))
-for dt in np.arange(52.55, 63.65, 0.52):
-    put(mus, dt, norm(s_stomp, 0.62))
+dur_4b = 38.98 - 32.85
+m_s4b_pad = bank_sfx('sounds/soundkit/music-beds/cinematic-synth-pad.mp3', dur=dur_4b, ss=16.0, fade=0.05, lp=1150)
+m_s4b_dr  = loop_bed(bank_sfx('sounds/plinkfx/horror/dread-drone-2.wav', lp=580), dur_4b, xfade=0.30)
+put(mus, 32.85, fade_io(mix2(m_s4b_pad, 0.80, m_s4b_dr, 0.55), 0.10, 0.06))
 
-# Phase 2D (64.24 - 73.84s): Post-drop explosion -> strings climax -> stops cleanly at 73.84s for 0.40s silence at shirt raise!
-dur2d = 73.84 - 64.24
-p2d_orc = bank_sfx('sounds/soundkit/music-beds/orchestral-ending.mp3', dur=dur2d, fade=0.04, ss=110.0)
-put(mus, 64.24, fade_io(norm(p2d_orc, 1.05), 0.06, 0.04))
-for dt in [64.26, 65.50, 67.00, 68.50, 70.00]:
-    put(mus, dt, norm(s_drum_big, 0.72))
+# Scene 5 (41.12 - 50.25s, after tape-stop finishes): Somber melancholic pad
+dur_5 = 50.25 - 41.12
+m_s5 = bank_sfx('sounds/soundkit/music-beds/where-time-stands-still.mp3', dur=dur_5, ss=8.0, fade=0.05, lp=1400)
+put(mus, 41.12, fade_io(norm(m_s5, 0.78), 0.35, 0.06))
 
-# Phase 3 (74.24 - 95.33s): Dark choir/ominous low drone from shirt hold -> locker room WORLD CUP 2014 -> hard cut at 95.333s!
-dur3a = 82.74 - 74.24
-p3a_om = bank_sfx('sounds/redeclipse-ambience/ominous.ogg', dur=dur3a, fade=0.05, ss=4.0, lp=900)
-p3a_dr = loop_bed(bank_sfx('sounds/plinkfx/horror/dread-drone-2.wav', lp=650), dur3a, xfade=0.30)
-put(mus, 74.24, fade_io(norm(p3a_om, 0.92) + norm(p3a_dr[:len(p3a_om)], 0.55), 0.15, 0.05))
+# Scene 6 (50.28 - 54.3667s): Music swells ("nhạc to dần, vẫn thấp hơn giọng ít nhất 18 dB, rồi cắt gắt")
+dur_6 = END_CUT_S - 50.28
+m_s6_pad   = bank_sfx('sounds/soundkit/music-beds/cinematic-synth-pad.mp3', dur=dur_6, ss=26.0, fade=0.01, lp=1600)
+m_s6_om    = bank_sfx('sounds/redeclipse-ambience/ominous.ogg', dur=dur_6, ss=18.0, fade=0.01, lp=1100)
+m_s6_riser = bank_sfx('sounds/soundkit/sfx/cinematic-strings-riser.wav', dur=dur_6, ss=1.2, fade=0.01, lp=2400)
+L6 = min(len(m_s6_pad), len(m_s6_om), len(m_s6_riser))
+swell_env = np.linspace(0.55, 1.35, L6)
+m6_mix = (norm(m_s6_pad[:L6], 0.75) + norm(m_s6_om[:L6], 0.65) + norm(m_s6_riser[:L6], 0.55)) * swell_env
+put(mus, 50.28, fade_io(m6_mix, 0.12, 0.008))  # sharp clean cut at 54.3667s!
 
-dur3b = 95.32 - 84.85
-p3b_om  = bank_sfx('sounds/redeclipse-ambience/ominous.ogg', dur=dur3b, fade=0.02, ss=18.0, lp=780)
-p3b_pad = bank_sfx('sounds/soundkit/music-beds/cinematic-synth-pad.mp3', dur=dur3b, fade=0.02, ss=14.0, lp=880)
-put(mus, 84.85, fade_io(norm(p3b_om, 0.85) + norm(p3b_pad[:len(p3b_om)], 0.60), 0.60, 0.02))
+# Normalize active BGM strictly to -19.5 dB below voice (guaranteed >= 18 dB quieter than voice, even on Scene 6 swell!)
+mus *= v_rms * (10 ** (-19.5 / 20)) / grms(mus)
 
-# Normalize active BGM strictly to -16.5 dB relative to voice (rich 15-18 dB window, clear speech)
-mus *= v_rms * 10 ** (-16.5 / 20) / grms(mus)
-
-# Enforce exact silence cuts:
-# - Scene 3 end 0.50s (33.50 - 34.00s)
-# - Scene 5 pre-drop 0.30s (63.94 - 64.24s)
-# - Scene 6 shirt raise 0.40s (73.84 - 74.24s, both BGM and stadium rumble cut dead!)
-# - Scene 7 locker room entry 0.40s (82.74 - 83.14s) + clean space for phone buzz/ting (83.14 - 84.85s)
-for s0, s1 in [(33.50, 34.00), (63.94, 64.24), (73.84, 74.24), (82.74, 83.14)]:
+# Enforce exact scripted music silence cuts:
+# - Scene 1 pre-crack 0.25s music cut (1.91 - 2.16s)
+# - Scene 2 entry music cut (13.05 - 13.85s) & coin ting window (18.30 - 20.40s)
+# - Scene 4 pre-shatter 0.50s music cut (32.25 - 32.75s)
+for s0, s1 in [(1.91, 2.16), (13.05, 13.85), (18.30, 20.40), (32.25, 32.75)]:
     mus[int(s0 * sr):int(s1 * sr)] = 0
-    amb[int(s0 * sr):int(s1 * sr)] = 0
-    fx[int(s0 * sr):int(s1 * sr)] = 0
-amb[int(73.84 * sr):] = 0
 
-# Hard cut at 95.333s -> 2.500s TOTAL SILENCE for Scene 8 End Card
+# Hard cut all 3 layers at 54.3667s -> 2.500s TOTAL SILENCE for Scene 7 End Card
 cut_end = int(round(END_CUT_S * sr))
 voice[cut_end:] = 0
 mus[cut_end:] = 0
-amb[cut_end:] = 0
 fx[cut_end:] = 0
 
-print(f"Audio built: {n/sr:.4f}s (voice cut at {END_CUT_S:.3f}s, trailing silence={(n-cut_end)/sr:.3f}s)")
-print('music dB vs voice:', round(20 * np.log10(grms(mus) / v_rms), 1),
-      'stadium dB vs voice:', round(20 * np.log10(grms(amb) / v_rms), 1),
+# Verify Scene 6 swell RMS is also >= 18 dB below voice
+s6_slice = slice(int(50.28 * sr), cut_end)
+s6_db = 20 * np.log10(max(1e-9, np.sqrt(np.mean(mus[s6_slice] ** 2))) / v_rms)
+if s6_db > -18.2:
+    mus[s6_slice] *= 10 ** ((-18.4 - s6_db) / 20)
+    s6_db = 20 * np.log10(max(1e-9, np.sqrt(np.mean(mus[s6_slice] ** 2))) / v_rms)
+
+print(f"Audio built: {n/sr:.4f}s (hard cut at {END_CUT_S:.4f}s, trailing silence={(n-cut_end)/sr:.3f}s)")
+print('overall music dB vs voice:', round(20 * np.log10(grms(mus) / v_rms), 1),
+      'scene 6 swell dB vs voice:', round(s6_db, 1),
       'fx peak vs voice:', round(np.max(np.abs(fx)) / pk, 2))
 
-mix = voice + mus + amb + fx
-y = mix * min(1.0, 0.99 / max(1e-8, np.max(np.abs(mix))))
+mix_sig = voice + mus + fx
+y = mix_sig * min(1.0, 0.99 / max(1e-8, np.max(np.abs(mix_sig))))
 if sf:
     sf.write('mix.wav', y, sr)
 else:
     with wave.open('mix.wav', 'wb') as wf:
-        wf.setnchannels(1); wf.setsampwidth(2); wf.setframerate(sr)
+        wf.setnchannels(1)
+        wf.setsampwidth(2)
+        wf.setframerate(sr)
         wf.writeframes((np.clip(y, -1, 1) * 32767).astype(np.int16).tobytes())

@@ -1,0 +1,3743 @@
+{
+ "axes": "three.js: X right, Y up, +Z toward camera; metres; rotations are Euler XYZ radians",
+ "integration": [
+  "Load from ./assets/united_v2/<file>.glb; node names are unique inside each file.",
+  "toonPropMaterial drops opacity: set transparent/opacity/depthWrite=false for M_glass (.38), M_glass_red (.72), M_jar_glass (.34).",
+  "Skip the PropInk shell for files with ink=false, and for transparent meshes.",
+  "toonPropMaterial copies emissive colour but not emissiveIntensity: set it from the GLB material for lamps and screens.",
+  "Preview camera assumes vertical FOV 44 deg (engine.js was not read)."
+ ],
+ "assets": [
+  {
+   "file": "scene01_room.glb",
+   "scene": "s1",
+   "size_xyz": [
+    28,
+    6.211,
+    16
+   ],
+   "bbox_min": [
+    -14,
+    -0.211,
+    -8
+   ],
+   "bbox_max": [
+    14,
+    6,
+    8
+   ],
+   "bytes": 901528,
+   "triangles": 36804,
+   "placements": [
+    [
+     {
+      "position": [
+       0,
+       0,
+       0
+      ],
+      "rotation": [
+       0,
+       0,
+       0
+      ],
+      "scale": 1.0
+     }
+    ]
+   ],
+   "placement_note": "each placement is a transform chain, outermost group first",
+   "where": "buildScene1: g (0,0,0)",
+   "origin": "file origin (0,0,0); node pivots listed in nodes",
+   "nodes": {
+    "scene01_room": [
+     0.0,
+     0.0,
+     -0.0
+    ],
+    "S1Floor": [
+     0.0,
+     0.0,
+     -0.0
+    ],
+    "S1Walls": [
+     0.0,
+     0.0,
+     -0.0
+    ],
+    "S1Mouldings": [
+     0.0,
+     0.0,
+     -0.0
+    ],
+    "S1UpperPanels": [
+     0.0,
+     0.0,
+     -0.0
+    ],
+    "S1Pilasters": [
+     0.0,
+     0.0,
+     -0.0
+    ],
+    "S1WallDecor": [
+     0.0,
+     0.0,
+     -0.0
+    ]
+   },
+   "animated": {},
+   "text_surfaces": [],
+   "replaces": "sets/room_table",
+   "hide_or_delete": [],
+   "ink": false,
+   "notes": "",
+   "open_or_nonmanifold_edges": {}
+  },
+  {
+   "file": "scene01_scoreboard.glb",
+   "scene": "s1",
+   "size_xyz": [
+    2.124,
+    2.48,
+    0.534
+   ],
+   "bbox_min": [
+    -1.084,
+    -1.54,
+    -0.355
+   ],
+   "bbox_max": [
+    1.04,
+    0.94,
+    0.179
+   ],
+   "bytes": 120764,
+   "triangles": 4944,
+   "placements": [
+    [
+     {
+      "position": [
+       0.22,
+       1.54,
+       -2.1
+      ],
+      "rotation": [
+       0,
+       0,
+       0
+      ],
+      "scale": 1.0
+     }
+    ]
+   ],
+   "placement_note": "each placement is a transform chain, outermost group first",
+   "where": "buildScene1: group tbl",
+   "origin": "file origin (0,0,0); node pivots listed in nodes",
+   "nodes": {
+    "scene01_scoreboard": [
+     0.0,
+     0.0,
+     -0.0
+    ],
+    "ScoreCabinet": [
+     0.0,
+     0.0,
+     -0.0
+    ],
+    "ScoreScreen": [
+     0.0,
+     0.0,
+     -0.0
+    ],
+    "ScoreBezel": [
+     0.0,
+     0.0,
+     -0.0
+    ],
+    "ScoreHinges": [
+     0.0,
+     0.0,
+     -0.0
+    ],
+    "ScoreStand": [
+     0.0,
+     0.0,
+     -0.0
+    ]
+   },
+   "animated": {},
+   "text_surfaces": [
+    {
+     "name": "tableTex",
+     "center": [
+      0,
+      0,
+      0.115
+     ],
+     "size": [
+      1.78,
+      1.48
+     ],
+     "u": [
+      1,
+      0,
+      0
+     ],
+     "v": [
+      0,
+      1,
+      0
+     ]
+    }
+   ],
+   "replaces": "sets/score_frame",
+   "hide_or_delete": [],
+   "ink": true,
+   "notes": "",
+   "open_or_nonmanifold_edges": {}
+  },
+  {
+   "file": "scene01_nameplate.glb",
+   "scene": "s1",
+   "size_xyz": [
+    0.96,
+    0.186,
+    0.129
+   ],
+   "bbox_min": [
+    -0.48,
+    -0.093,
+    -0.078
+   ],
+   "bbox_max": [
+    0.48,
+    0.093,
+    0.051
+   ],
+   "bytes": 44524,
+   "triangles": 1776,
+   "placements": [
+    [
+     {
+      "position": [
+       0.22,
+       1.54,
+       -2.1
+      ],
+      "rotation": [
+       0,
+       0,
+       0
+      ],
+      "scale": 1
+     },
+     {
+      "position": [
+       -0.11,
+       -0.022,
+       0.13
+      ],
+      "rotation": [
+       0,
+       0,
+       -0.03
+      ],
+      "scale": 1
+     }
+    ]
+   ],
+   "placement_note": "each placement is a transform chain, outermost group first",
+   "where": "buildScene1: group muPlate (keeps drop/tremble animation)",
+   "origin": "file origin (0,0,0); node pivots listed in nodes",
+   "nodes": {
+    "scene01_nameplate": [
+     0.0,
+     0.0,
+     -0.0
+    ],
+    "PlateHalf_L": [
+     -0.22,
+     0.0,
+     -0.0
+    ],
+    "PlateHalf_R": [
+     0.22,
+     0.0,
+     -0.0
+    ]
+   },
+   "animated": {
+    "PlateHalf_L": "optional: move -x by up to .012 after t=2.16",
+    "PlateHalf_R": "optional: move +x"
+   },
+   "text_surfaces": [
+    {
+     "name": "muCleanTex/muCrackTex",
+     "center": [
+      0,
+      0,
+      0.046
+     ],
+     "size": [
+      0.91,
+      0.168
+     ],
+     "u": [
+      1,
+      0,
+      0
+     ],
+     "v": [
+      0,
+      1,
+      0
+     ]
+    }
+   ],
+   "replaces": "rbx plate body inside muPlate",
+   "hide_or_delete": [],
+   "ink": true,
+   "notes": "Seam follows the zigzag drawn in muCrackTex. Keep both canvas planes.",
+   "open_or_nonmanifold_edges": {}
+  },
+  {
+   "file": "scene01_siren.glb",
+   "scene": "s1",
+   "size_xyz": [
+    0.3,
+    0.421,
+    0.598
+   ],
+   "bbox_min": [
+    -0.15,
+    -0.191,
+    -0.31
+   ],
+   "bbox_max": [
+    0.15,
+    0.23,
+    0.288
+   ],
+   "bytes": 93248,
+   "triangles": 3108,
+   "placements": [
+    [
+     {
+      "position": [
+       -0.92,
+       2.38,
+       -2.14
+      ],
+      "rotation": [
+       0,
+       0,
+       0
+      ],
+      "scale": 1.0
+     }
+    ]
+   ],
+   "placement_note": "each placement is a transform chain, outermost group first",
+   "where": "buildScene1: group sirenGrp",
+   "origin": "file origin (0,0,0); node pivots listed in nodes",
+   "nodes": {
+    "scene01_siren": [
+     0.0,
+     0.0,
+     -0.0
+    ],
+    "SirenMount": [
+     0.0,
+     0.0,
+     -0.0
+    ],
+    "SirenBase": [
+     0.0,
+     0.0,
+     -0.0
+    ],
+    "SirenReflector": [
+     0.0,
+     0.08,
+     0.15
+    ],
+    "SirenDome": [
+     0.0,
+     0.08,
+     0.15
+    ],
+    "SirenGuard": [
+     0.0,
+     0.0,
+     -0.0
+    ]
+   },
+   "animated": {
+    "SirenReflector": "rotation.y = absT * 6.2 (same as sirenRot)"
+   },
+   "text_surfaces": [],
+   "replaces": "sets/siren_body",
+   "hide_or_delete": [],
+   "ink": true,
+   "notes": "SirenDome is translucent (material M_glass_red): set transparent after toon conversion.",
+   "open_or_nonmanifold_edges": {}
+  },
+  {
+   "file": "scene01_calendar.glb",
+   "scene": "s1",
+   "size_xyz": [
+    1.18,
+    1.619,
+    0.453
+   ],
+   "bbox_min": [
+    -0.59,
+    -0.71,
+    -0.315
+   ],
+   "bbox_max": [
+    0.59,
+    0.909,
+    0.138
+   ],
+   "bytes": 153064,
+   "triangles": 6020,
+   "placements": [
+    [
+     {
+      "position": [
+       2.05,
+       1.52,
+       -2.14
+      ],
+      "rotation": [
+       0,
+       0,
+       0
+      ],
+      "scale": 1.0
+     }
+    ]
+   ],
+   "placement_note": "each placement is a transform chain, outermost group first",
+   "where": "buildScene1: group cal",
+   "origin": "file origin (0,0,0); node pivots listed in nodes",
+   "nodes": {
+    "scene01_calendar": [
+     0.0,
+     0.0,
+     -0.0
+    ],
+    "CalendarBoard": [
+     0.0,
+     0.0,
+     -0.0
+    ],
+    "CalendarPages": [
+     0.0,
+     0.0,
+     -0.0
+    ],
+    "CalendarTopSheet": [
+     0.0,
+     0.56,
+     0.07
+    ],
+    "CalendarBinder": [
+     0.0,
+     0.0,
+     -0.0
+    ],
+    "CalendarHanger": [
+     0.0,
+     0.0,
+     -0.0
+    ]
+   },
+   "animated": {
+    "CalendarTopSheet": "optional tear-off; move the calTex plane with it"
+   },
+   "text_surfaces": [
+    {
+     "name": "calTex",
+     "center": [
+      0,
+      -0.03,
+      0.088
+     ],
+     "size": [
+      0.96,
+      1.14
+     ],
+     "u": [
+      1,
+      0,
+      0
+     ],
+     "v": [
+      0,
+      1,
+      0
+     ]
+    }
+   ],
+   "replaces": "sets/calendar_frame",
+   "hide_or_delete": [],
+   "ink": true,
+   "notes": "",
+   "open_or_nonmanifold_edges": {}
+  },
+  {
+   "file": "scene02_room.glb",
+   "scene": "s2",
+   "size_xyz": [
+    29.141,
+    6.211,
+    16
+   ],
+   "bbox_min": [
+    -14,
+    -0.211,
+    -8
+   ],
+   "bbox_max": [
+    15.141,
+    6,
+    8
+   ],
+   "bytes": 1256472,
+   "triangles": 46756,
+   "placements": [
+    [
+     {
+      "position": [
+       0,
+       0,
+       0
+      ],
+      "rotation": [
+       0,
+       0,
+       0
+      ],
+      "scale": 1.0
+     }
+    ]
+   ],
+   "placement_note": "each placement is a transform chain, outermost group first",
+   "where": "buildScene2: g (0,0,0)",
+   "origin": "file origin (0,0,0); node pivots listed in nodes",
+   "nodes": {
+    "scene02_room": [
+     0.0,
+     0.0,
+     -0.0
+    ],
+    "S2Floor": [
+     0.0,
+     0.0,
+     -0.0
+    ],
+    "S2Walls": [
+     0.0,
+     0.0,
+     -0.0
+    ],
+    "S2Mouldings": [
+     0.0,
+     0.0,
+     -0.0
+    ],
+    "S2UpperPanels": [
+     0.0,
+     0.0,
+     -0.0
+    ],
+    "S2Pilasters": [
+     0.0,
+     0.0,
+     -0.0
+    ],
+    "S2Bunting": [
+     0.0,
+     0.0,
+     -0.0
+    ]
+   },
+   "animated": {},
+   "text_surfaces": [],
+   "replaces": "sets/room_party",
+   "hide_or_delete": [
+    "main.js bunting loop (ConeGeometry flags, lines 335-340)"
+   ],
+   "ink": false,
+   "notes": "",
+   "open_or_nonmanifold_edges": {}
+  },
+  {
+   "file": "team_plaque.glb",
+   "scene": "s2",
+   "size_xyz": [
+    1.0,
+    0.345,
+    0.303
+   ],
+   "bbox_min": [
+    -0.5,
+    -0.172,
+    -0.232
+   ],
+   "bbox_max": [
+    0.5,
+    0.172,
+    0.071
+   ],
+   "bytes": 53020,
+   "triangles": 2272,
+   "placements": [
+    [
+     {
+      "position": [
+       -1.58,
+       1.98,
+       -2.22
+      ],
+      "rotation": [
+       0,
+       0,
+       0
+      ],
+      "scale": 1.0
+     }
+    ],
+    [
+     {
+      "position": [
+       0,
+       1.98,
+       -2.22
+      ],
+      "rotation": [
+       0,
+       0,
+       0
+      ],
+      "scale": 1.0
+     }
+    ],
+    [
+     {
+      "position": [
+       1.58,
+       1.98,
+       -2.22
+      ],
+      "rotation": [
+       0,
+       0,
+       0
+      ],
+      "scale": 1.0
+     }
+    ]
+   ],
+   "placement_note": "each placement is a transform chain, outermost group first",
+   "where": "buildScene2: teams loop",
+   "origin": "file origin (0,0,0); node pivots listed in nodes",
+   "nodes": {
+    "team_plaque": [
+     0.0,
+     0.0,
+     -0.0
+    ],
+    "PlaqueBack": [
+     0.0,
+     0.0,
+     -0.0
+    ],
+    "PlaqueFace": [
+     0.0,
+     0.0,
+     -0.0
+    ],
+    "PlaqueFrame": [
+     0.0,
+     0.0,
+     -0.0
+    ]
+   },
+   "animated": {},
+   "text_surfaces": [
+    {
+     "name": "tTex",
+     "center": [
+      0,
+      0,
+      0.05
+     ],
+     "size": [
+      0.9,
+      0.25
+     ],
+     "u": [
+      1,
+      0,
+      0
+     ],
+     "v": [
+      0,
+      1,
+      0
+     ]
+    }
+   ],
+   "replaces": "sets/team_plaque (x3)",
+   "hide_or_delete": [],
+   "ink": true,
+   "notes": "",
+   "open_or_nonmanifold_edges": {}
+  },
+  {
+   "file": "party_table.glb",
+   "scene": "s2",
+   "size_xyz": [
+    0.514,
+    0.785,
+    0.514
+   ],
+   "bbox_min": [
+    -0.257,
+    0,
+    -0.257
+   ],
+   "bbox_max": [
+    0.257,
+    0.785,
+    0.257
+   ],
+   "bytes": 81932,
+   "triangles": 2784,
+   "placements": [
+    [
+     {
+      "position": [
+       1.12,
+       0,
+       -0.46
+      ],
+      "rotation": [
+       0,
+       0,
+       0
+      ],
+      "scale": 1.0
+     }
+    ]
+   ],
+   "placement_note": "each placement is a transform chain, outermost group first",
+   "where": "buildScene2",
+   "origin": "file origin (0,0,0); node pivots listed in nodes",
+   "nodes": {
+    "party_table": [
+     0.0,
+     0.0,
+     -0.0
+    ],
+    "TableFrame": [
+     0.0,
+     0.0,
+     -0.0
+    ],
+    "TableTop": [
+     0.0,
+     0.785,
+     -0.0
+    ]
+   },
+   "animated": {},
+   "text_surfaces": [],
+   "replaces": "sets/party_table",
+   "hide_or_delete": [],
+   "ink": true,
+   "notes": "Table top stays at y=0.785.",
+   "open_or_nonmanifold_edges": {}
+  },
+  {
+   "file": "champagne_bottle.glb",
+   "scene": "s2",
+   "size_xyz": [
+    0.157,
+    0.488,
+    0.157
+   ],
+   "bbox_min": [
+    -0.078,
+    -0.145,
+    -0.078
+   ],
+   "bbox_max": [
+    0.078,
+    0.343,
+    0.078
+   ],
+   "bytes": 104596,
+   "triangles": 3692,
+   "placements": [
+    [
+     {
+      "position": [
+       -1.24,
+       1.06,
+       -0.44
+      ],
+      "rotation": [
+       0,
+       0,
+       -0.22
+      ],
+      "scale": 1.0
+     }
+    ]
+   ],
+   "placement_note": "each placement is a transform chain, outermost group first",
+   "where": "buildScene2: group bottleGrp",
+   "origin": "file origin (0,0,0); node pivots listed in nodes",
+   "nodes": {
+    "champagne_bottle": [
+     0.0,
+     0.0,
+     -0.0
+    ],
+    "BottleBody": [
+     0.0,
+     0.0,
+     -0.0
+    ],
+    "BottleFoil": [
+     0.0,
+     0.0,
+     -0.0
+    ],
+    "BottleLabel": [
+     0.0,
+     0.0,
+     -0.0
+    ]
+   },
+   "animated": {},
+   "text_surfaces": [],
+   "replaces": "sets/champagne",
+   "hide_or_delete": [],
+   "ink": true,
+   "notes": "No cork inside: use champagne_cork.glb. Mouth at local (0,0.342,0).",
+   "open_or_nonmanifold_edges": {}
+  },
+  {
+   "file": "champagne_cork.glb",
+   "scene": "s2",
+   "size_xyz": [
+    0.066,
+    0.07,
+    0.066
+   ],
+   "bbox_min": [
+    -0.033,
+    -0.033,
+    -0.033
+   ],
+   "bbox_max": [
+    0.033,
+    0.037,
+    0.033
+   ],
+   "bytes": 26936,
+   "triangles": 956,
+   "placements": [
+    [
+     {
+      "position": [
+       -1.14,
+       1.42,
+       -0.44
+      ],
+      "rotation": [
+       0,
+       0,
+       0
+      ],
+      "scale": 1.0
+     }
+    ]
+   ],
+   "placement_note": "each placement is a transform chain, outermost group first",
+   "where": "buildScene2: cork",
+   "origin": "file origin (0,0,0); node pivots listed in nodes",
+   "nodes": {
+    "champagne_cork": [
+     0.0,
+     0.0,
+     -0.0
+    ],
+    "BottleCork": [
+     0.0,
+     0.0,
+     -0.0
+    ]
+   },
+   "animated": {
+    "BottleCork": "fly-out; same position/visibility code as old cork"
+   },
+   "text_surfaces": [],
+   "replaces": "cy() cork in buildScene2",
+   "hide_or_delete": [],
+   "ink": true,
+   "notes": "",
+   "open_or_nonmanifold_edges": {}
+  },
+  {
+   "file": "smartphone.glb",
+   "scene": "s2",
+   "size_xyz": [
+    0.34,
+    0.562,
+    0.091
+   ],
+   "bbox_min": [
+    -0.17,
+    -0.281,
+    -0.052
+   ],
+   "bbox_max": [
+    0.17,
+    0.281,
+    0.039
+   ],
+   "bytes": 71844,
+   "triangles": 2988,
+   "placements": [
+    [
+     {
+      "position": [
+       0.36,
+       1.16,
+       -0.45
+      ],
+      "rotation": [
+       -0.04,
+       -0.14,
+       -0.06
+      ],
+      "scale": 1.0
+     }
+    ]
+   ],
+   "placement_note": "each placement is a transform chain, outermost group first",
+   "where": "buildScene2: group memePhone",
+   "origin": "file origin (0,0,0); node pivots listed in nodes",
+   "nodes": {
+    "smartphone": [
+     0.0,
+     0.0,
+     -0.0
+    ],
+    "PhoneBody": [
+     0.0,
+     0.0,
+     -0.0
+    ],
+    "PhoneScreen": [
+     0.0,
+     0.0,
+     -0.0
+    ],
+    "PhoneBezel": [
+     0.0,
+     0.0,
+     -0.0
+    ],
+    "PhoneCameraBack": [
+     0.0,
+     0.0,
+     -0.0
+    ]
+   },
+   "animated": {},
+   "text_surfaces": [
+    {
+     "name": "memeTex",
+     "center": [
+      0,
+      0,
+      0.035
+     ],
+     "size": [
+      0.27,
+      0.49
+     ],
+     "u": [
+      1,
+      0,
+      0
+     ],
+     "v": [
+      0,
+      1,
+      0
+     ]
+    }
+   ],
+   "replaces": "sets/phone",
+   "hide_or_delete": [],
+   "ink": true,
+   "notes": "",
+   "open_or_nonmanifold_edges": {}
+  },
+  {
+   "file": "points_jar.glb",
+   "scene": "s2",
+   "size_xyz": [
+    0.277,
+    0.352,
+    0.282
+   ],
+   "bbox_min": [
+    -0.139,
+    -0.177,
+    -0.139
+   ],
+   "bbox_max": [
+    0.139,
+    0.175,
+    0.144
+   ],
+   "bytes": 99284,
+   "triangles": 3644,
+   "placements": [
+    [
+     {
+      "position": [
+       1.14,
+       1.18,
+       -0.46
+      ],
+      "rotation": [
+       0,
+       0,
+       0.16
+      ],
+      "scale": 1.0
+     }
+    ]
+   ],
+   "placement_note": "each placement is a transform chain, outermost group first",
+   "where": "buildScene2: group jarGrp",
+   "origin": "file origin (0,0,0); node pivots listed in nodes",
+   "nodes": {
+    "points_jar": [
+     0.0,
+     0.0,
+     -0.0
+    ],
+    "JarGlass": [
+     0.0,
+     0.0,
+     -0.0
+    ],
+    "JarRim": [
+     0.0,
+     0.0,
+     -0.0
+    ],
+    "JarLabel": [
+     0.0,
+     0.0,
+     -0.0
+    ]
+   },
+   "animated": {},
+   "text_surfaces": [
+    {
+     "name": "jarLblTex",
+     "center": [
+      0,
+      0.02,
+      0.142
+     ],
+     "size": [
+      0.22,
+      0.12
+     ],
+     "u": [
+      1,
+      0,
+      0
+     ],
+     "v": [
+      0,
+      1,
+      0
+     ]
+    }
+   ],
+   "replaces": "sets/jar",
+   "hide_or_delete": [],
+   "ink": false,
+   "notes": "Jar is modelled upside down (mouth at bottom, y=-0.17). JarGlass needs transparent=true, depthWrite=false (material M_jar_glass).",
+   "open_or_nonmanifold_edges": {}
+  },
+  {
+   "file": "jar_lid.glb",
+   "scene": "s2",
+   "size_xyz": [
+    0.262,
+    0.055,
+    0.262
+   ],
+   "bbox_min": [
+    -0.131,
+    0,
+    -0.131
+   ],
+   "bbox_max": [
+    0.131,
+    0.055,
+    0.131
+   ],
+   "bytes": 61140,
+   "triangles": 1928,
+   "placements": [
+    [
+     {
+      "position": [
+       0.86,
+       0,
+       -0.3
+      ],
+      "rotation": [
+       0,
+       0,
+       0
+      ],
+      "scale": 1.0
+     }
+    ]
+   ],
+   "placement_note": "each placement is a transform chain, outermost group first",
+   "where": "buildScene2: floor beside the table",
+   "origin": "file origin (0,0,0); node pivots listed in nodes",
+   "nodes": {
+    "jar_lid": [
+     0.0,
+     0.0,
+     -0.0
+    ],
+    "JarLid": [
+     0.0,
+     0.0,
+     -0.0
+    ]
+   },
+   "animated": {},
+   "text_surfaces": [],
+   "replaces": "(new, optional)",
+   "hide_or_delete": [],
+   "ink": true,
+   "notes": "",
+   "open_or_nonmanifold_edges": {}
+  },
+  {
+   "file": "coin.glb",
+   "scene": "s2",
+   "size_xyz": [
+    0.095,
+    0.095,
+    0.025
+   ],
+   "bbox_min": [
+    -0.047,
+    -0.047,
+    -0.012
+   ],
+   "bbox_max": [
+    0.047,
+    0.047,
+    0.012
+   ],
+   "bytes": 51112,
+   "triangles": 1808,
+   "placements": [
+    [
+     {
+      "position": [
+       1.14,
+       1.02,
+       -0.46
+      ],
+      "rotation": [
+       0,
+       0,
+       0
+      ],
+      "scale": 1.0
+     }
+    ]
+   ],
+   "placement_note": "each placement is a transform chain, outermost group first",
+   "where": "buildScene2: group lastCoin",
+   "origin": "file origin (0,0,0); node pivots listed in nodes",
+   "nodes": {
+    "coin": [
+     0.0,
+     0.0,
+     -0.0
+    ],
+    "Coin": [
+     0.0,
+     0.0,
+     -0.0
+    ]
+   },
+   "animated": {
+    "Coin": "lastCoin group animation unchanged; faces +Z"
+   },
+   "text_surfaces": [],
+   "replaces": "cy() coinCyl in lastCoin",
+   "hide_or_delete": [],
+   "ink": true,
+   "notes": "",
+   "open_or_nonmanifold_edges": {}
+  },
+  {
+   "file": "scene03_vault_room.glb",
+   "scene": "s3",
+   "size_xyz": [
+    28,
+    6.211,
+    16
+   ],
+   "bbox_min": [
+    -14,
+    -0.211,
+    -8
+   ],
+   "bbox_max": [
+    14,
+    6,
+    8
+   ],
+   "bytes": 1881592,
+   "triangles": 86880,
+   "placements": [
+    [
+     {
+      "position": [
+       0,
+       0,
+       0
+      ],
+      "rotation": [
+       0,
+       0,
+       0
+      ],
+      "scale": 1.0
+     }
+    ]
+   ],
+   "placement_note": "each placement is a transform chain, outermost group first",
+   "where": "buildScene3: g (0,0,0)",
+   "origin": "file origin (0,0,0); node pivots listed in nodes",
+   "nodes": {
+    "scene03_vault_room": [
+     0.0,
+     0.0,
+     -0.0
+    ],
+    "S3Floor": [
+     0.0,
+     0.0,
+     -0.0
+    ],
+    "S3Walls": [
+     0.0,
+     0.0,
+     -0.0
+    ],
+    "S3Mouldings": [
+     0.0,
+     0.0,
+     -0.0
+    ],
+    "S3WallPlates": [
+     0.0,
+     0.0,
+     -0.0
+    ]
+   },
+   "animated": {},
+   "text_surfaces": [],
+   "replaces": "sets/room_vault",
+   "hide_or_delete": [],
+   "ink": false,
+   "notes": "",
+   "open_or_nonmanifold_edges": {}
+  },
+  {
+   "file": "bank_vault.glb",
+   "scene": "s3",
+   "size_xyz": [
+    1.4,
+    2.2,
+    1.738
+   ],
+   "bbox_min": [
+    -0.7,
+    0,
+    -0.869
+   ],
+   "bbox_max": [
+    0.7,
+    2.2,
+    0.869
+   ],
+   "bytes": 368920,
+   "triangles": 13660,
+   "placements": [
+    [
+     {
+      "position": [
+       -1.78,
+       0,
+       -1.46
+      ],
+      "rotation": [
+       0,
+       0,
+       0
+      ],
+      "scale": 1.0
+     }
+    ]
+   ],
+   "placement_note": "each placement is a transform chain, outermost group first",
+   "where": "buildScene3: placeProp bank_vault",
+   "origin": "file origin (0,0,0); node pivots listed in nodes",
+   "nodes": {
+    "BankVault": [
+     0.0,
+     0.0,
+     -0.0
+    ],
+    "VaultBody": [
+     0.0,
+     0.0,
+     -0.5589
+    ],
+    "VaultShelves": [
+     0.0,
+     0.0,
+     -0.5589
+    ],
+    "VaultContents": [
+     0.0,
+     0.0,
+     -0.5589
+    ],
+    "VaultHingeBody": [
+     0.0,
+     0.0,
+     -0.5589
+    ],
+    "VaultDoor": [
+     0.625,
+     1.13,
+     -0.0589
+    ],
+    "VaultBolts": [
+     -0.2348,
+     1.13,
+     0.7615
+    ],
+    "VaultHandle": [
+     0.2811,
+     1.13,
+     0.4725
+    ],
+    "VaultDial": [
+     0.2179,
+     1.66,
+     0.4156
+    ]
+   },
+   "animated": {},
+   "text_surfaces": [],
+   "replaces": "bank_vault",
+   "hide_or_delete": [],
+   "ink": true,
+   "notes": "",
+   "open_or_nonmanifold_edges": {}
+  },
+  {
+   "file": "money_counter.glb",
+   "scene": "s3",
+   "size_xyz": [
+    0.438,
+    0.399,
+    0.36
+   ],
+   "bbox_min": [
+    -0.219,
+    0,
+    -0.18
+   ],
+   "bbox_max": [
+    0.219,
+    0.399,
+    0.18
+   ],
+   "bytes": 142280,
+   "triangles": 4528,
+   "placements": [
+    [
+     {
+      "position": [
+       -0.78,
+       0.72,
+       -0.9
+      ],
+      "rotation": [
+       0,
+       0,
+       0
+      ],
+      "scale": 1.0
+     }
+    ]
+   ],
+   "placement_note": "each placement is a transform chain, outermost group first",
+   "where": "buildScene3: placeProp money_counter",
+   "origin": "file origin (0,0,0); node pivots listed in nodes",
+   "nodes": {
+    "MoneyCounter": [
+     0.0,
+     0.0,
+     -0.0
+    ],
+    "CounterBase": [
+     0.0,
+     0.0,
+     -0.0
+    ],
+    "CounterBody": [
+     0.0,
+     0.0,
+     -0.0
+    ],
+    "CounterRoller_A": [
+     0.0,
+     0.15,
+     0.1
+    ],
+    "CounterRoller_B": [
+     0.0,
+     0.142,
+     0.022
+    ],
+    "CounterBezel": [
+     0.0,
+     0.0,
+     -0.0
+    ],
+    "CounterScreen": [
+     -0.057,
+     0.23,
+     0.11
+    ],
+    "CounterDigits": [
+     -0.057,
+     0.23,
+     0.112
+    ],
+    "CounterButton_1": [
+     0.048,
+     0.229,
+     0.1
+    ],
+    "CounterButton_2": [
+     0.085,
+     0.229,
+     0.1
+    ],
+    "CounterButton_3": [
+     0.122,
+     0.229,
+     0.1
+    ],
+    "CounterFeedTray": [
+     0.0,
+     0.0,
+     -0.0
+    ],
+    "CounterFeedBills": [
+     0.0,
+     0.317,
+     -0.098
+    ],
+    "CounterOutputBills": [
+     0.0,
+     0.066,
+     0.086
+    ]
+   },
+   "animated": {
+    "CounterRoller_A": "rotation.x = rollerAngle",
+    "CounterRoller_B": "rotation.x = rollerAngle"
+   },
+   "text_surfaces": [],
+   "replaces": "money_counter",
+   "hide_or_delete": [],
+   "ink": true,
+   "notes": "",
+   "open_or_nonmanifold_edges": {}
+  },
+  {
+   "file": "stadium_roof.glb",
+   "scene": "s3",
+   "size_xyz": [
+    0.88,
+    0.431,
+    0.6
+   ],
+   "bbox_min": [
+    -0.44,
+    0,
+    -0.3
+   ],
+   "bbox_max": [
+    0.44,
+    0.431,
+    0.3
+   ],
+   "bytes": 459848,
+   "triangles": 12996,
+   "placements": [
+    [
+     {
+      "position": [
+       1.247335,
+       1.58,
+       -0.83308
+      ],
+      "rotation": [
+       0,
+       0,
+       0
+      ],
+      "scale": 0.74
+     }
+    ]
+   ],
+   "placement_note": "each placement is a transform chain, outermost group first",
+   "where": "buildScene3: placeProp stadium_roof",
+   "origin": "file origin (0,0,0); node pivots listed in nodes",
+   "nodes": {
+    "StadiumRoofModel": [
+     0.0,
+     0.0,
+     -0.0
+    ],
+    "RoofModelBase": [
+     0.0,
+     0.0,
+     -0.0
+    ],
+    "RoofModelPitch": [
+     0.0,
+     0.0,
+     -0.0
+    ],
+    "RoofModelStand": [
+     0.0,
+     0.0,
+     -0.0
+    ],
+    "RoofColumns": [
+     0.0,
+     0.0,
+     -0.0
+    ],
+    "RoofAssembly": [
+     0.0,
+     0.3166,
+     -0.227
+    ],
+    "RoofPanel_01": [
+     -0.32,
+     0.31,
+     -0.27
+    ],
+    "RoofPanel_02": [
+     -0.16,
+     0.31,
+     -0.27
+    ],
+    "RoofPanel_03": [
+     0.0,
+     0.31,
+     -0.27
+    ],
+    "RoofPanel_04": [
+     0.16,
+     0.31,
+     -0.27
+    ],
+    "RoofPanel_05": [
+     0.32,
+     0.31,
+     -0.27
+    ],
+    "RoofTornFlap": [
+     0.0,
+     0.0,
+     -0.0
+    ],
+    "RoofRafters": [
+     0.0,
+     0.0,
+     -0.0
+    ],
+    "RoofTrusses": [
+     0.0,
+     0.0,
+     -0.0
+    ],
+    "RoofGutter": [
+     0.0,
+     0.0,
+     -0.0
+    ],
+    "RoofDownpipe": [
+     0.0,
+     0.0,
+     -0.0
+    ],
+    "LeakPoint": [
+     0.1523,
+     0.2856,
+     0.115
+    ]
+   },
+   "animated": {},
+   "text_surfaces": [],
+   "replaces": "stadium_roof",
+   "hide_or_delete": [],
+   "ink": true,
+   "notes": "Bucket, puddle and drops removed from this copy.",
+   "open_or_nonmanifold_edges": {}
+  },
+  {
+   "file": "money_desk.glb",
+   "scene": "s3",
+   "size_xyz": [
+    0.9,
+    0.72,
+    0.54
+   ],
+   "bbox_min": [
+    -0.45,
+    0,
+    -0.27
+   ],
+   "bbox_max": [
+    0.45,
+    0.72,
+    0.27
+   ],
+   "bytes": 60628,
+   "triangles": 2380,
+   "placements": [
+    [
+     {
+      "position": [
+       -0.78,
+       0,
+       -0.92
+      ],
+      "rotation": [
+       0,
+       0,
+       0
+      ],
+      "scale": 1.0
+     }
+    ]
+   ],
+   "placement_note": "each placement is a transform chain, outermost group first",
+   "where": "buildScene3: left desk",
+   "origin": "file origin (0,0,0); node pivots listed in nodes",
+   "nodes": {
+    "money_desk": [
+     0.0,
+     0.0,
+     -0.0
+    ],
+    "DeskTop_Money": [
+     0.0,
+     0.0,
+     -0.0
+    ],
+    "DeskBody_Money": [
+     0.0,
+     0.0,
+     -0.0
+    ]
+   },
+   "animated": {},
+   "text_surfaces": [],
+   "replaces": "rbx 0.90x0.72x0.54 '#38425c'",
+   "hide_or_delete": [],
+   "ink": true,
+   "notes": "",
+   "open_or_nonmanifold_edges": {}
+  },
+  {
+   "file": "stamp_desk.glb",
+   "scene": "s3",
+   "size_xyz": [
+    0.78,
+    0.72,
+    0.52
+   ],
+   "bbox_min": [
+    -0.39,
+    0,
+    -0.26
+   ],
+   "bbox_max": [
+    0.39,
+    0.72,
+    0.26
+   ],
+   "bytes": 61404,
+   "triangles": 2380,
+   "placements": [
+    [
+     {
+      "position": [
+       1.0,
+       0,
+       -0.58
+      ],
+      "rotation": [
+       0,
+       0,
+       0
+      ],
+      "scale": 1.0
+     }
+    ]
+   ],
+   "placement_note": "each placement is a transform chain, outermost group first",
+   "where": "buildScene3: right desk",
+   "origin": "file origin (0,0,0); node pivots listed in nodes",
+   "nodes": {
+    "stamp_desk": [
+     0.0,
+     0.0,
+     -0.0
+    ],
+    "DeskTop_Stamp": [
+     0.0,
+     0.0,
+     -0.0
+    ],
+    "DeskBody_Stamp": [
+     0.0,
+     0.0,
+     -0.0
+    ]
+   },
+   "animated": {},
+   "text_surfaces": [],
+   "replaces": "rbx 0.78x0.72x0.52 '#3b445e'",
+   "hide_or_delete": [],
+   "ink": true,
+   "notes": "Desk top stays at y=0.72.",
+   "open_or_nonmanifold_edges": {}
+  },
+  {
+   "file": "desk_papers.glb",
+   "scene": "s3",
+   "size_xyz": [
+    0.588,
+    0.022,
+    0.378
+   ],
+   "bbox_min": [
+    -0.365,
+    0,
+    -0.216
+   ],
+   "bbox_max": [
+    0.222,
+    0.022,
+    0.162
+   ],
+   "bytes": 9028,
+   "triangles": 220,
+   "placements": [
+    [
+     {
+      "position": [
+       1.0,
+       0.72,
+       -0.54
+      ],
+      "rotation": [
+       0,
+       0,
+       0
+      ],
+      "scale": 1.0
+     }
+    ]
+   ],
+   "placement_note": "each placement is a transform chain, outermost group first",
+   "where": "on stamp desk, under folderTex/stampedTex planes",
+   "origin": "file origin (0,0,0); node pivots listed in nodes",
+   "nodes": {
+    "desk_papers": [
+     0.0,
+     0.0,
+     -0.0
+    ],
+    "RepairFolder": [
+     0.0,
+     0.0,
+     -0.0
+    ],
+    "PaperStack": [
+     0.0,
+     0.0,
+     -0.0
+    ]
+   },
+   "animated": {},
+   "text_surfaces": [],
+   "replaces": "(new)",
+   "hide_or_delete": [],
+   "ink": true,
+   "notes": "",
+   "open_or_nonmanifold_edges": {}
+  },
+  {
+   "file": "chart_board.glb",
+   "scene": "s3",
+   "size_xyz": [
+    1.86,
+    1.26,
+    0.628
+   ],
+   "bbox_min": [
+    -0.93,
+    -0.63,
+    -0.51
+   ],
+   "bbox_max": [
+    0.93,
+    0.63,
+    0.118
+   ],
+   "bytes": 79208,
+   "triangles": 3688,
+   "placements": [
+    [
+     {
+      "position": [
+       -0.18,
+       1.48,
+       -1.94
+      ],
+      "rotation": [
+       0,
+       0,
+       0
+      ],
+      "scale": 1.0
+     }
+    ]
+   ],
+   "placement_note": "each placement is a transform chain, outermost group first",
+   "where": "buildScene3: group chart",
+   "origin": "file origin (0,0,0); node pivots listed in nodes",
+   "nodes": {
+    "chart_board": [
+     0.0,
+     0.0,
+     -0.0
+    ],
+    "ChartBacking": [
+     0.0,
+     0.0,
+     -0.0
+    ],
+    "ChartFrame": [
+     0.0,
+     0.0,
+     -0.0
+    ],
+    "ChartWallMounts": [
+     0.0,
+     0.0,
+     -0.0
+    ]
+   },
+   "animated": {},
+   "text_surfaces": [
+    {
+     "name": "chartTex",
+     "center": [
+      0,
+      0,
+      0.055
+     ],
+     "size": [
+      1.66,
+      1.06
+     ],
+     "u": [
+      1,
+      0,
+      0
+     ],
+     "v": [
+      0,
+      1,
+      0
+     ]
+    }
+   ],
+   "replaces": "sets/chart_frame",
+   "hide_or_delete": [],
+   "ink": true,
+   "notes": "",
+   "open_or_nonmanifold_edges": {}
+  },
+  {
+   "file": "roof_bracket.glb",
+   "scene": "s3",
+   "size_xyz": [
+    0.24,
+    0.58,
+    1.855
+   ],
+   "bbox_min": [
+    -0.12,
+    -0.5,
+    -0.93
+   ],
+   "bbox_max": [
+    0.12,
+    0.08,
+    0.925
+   ],
+   "bytes": 24456,
+   "triangles": 908,
+   "placements": [
+    [
+     {
+      "position": [
+       1.36,
+       1.52,
+       -1.52
+      ],
+      "rotation": [
+       0,
+       0,
+       0
+      ],
+      "scale": 1.0
+     }
+    ]
+   ],
+   "placement_note": "each placement is a transform chain, outermost group first",
+   "where": "buildScene3: wall bracket",
+   "origin": "file origin (0,0,0); node pivots listed in nodes",
+   "nodes": {
+    "roof_bracket": [
+     0.0,
+     0.0,
+     -0.0
+    ],
+    "RoofBracket": [
+     0.0,
+     0.0,
+     -0.0
+    ]
+   },
+   "animated": {},
+   "text_surfaces": [],
+   "replaces": "rbx 0.10x0.10x1.85 '#47526e'",
+   "hide_or_delete": [],
+   "ink": true,
+   "notes": "",
+   "open_or_nonmanifold_edges": {}
+  },
+  {
+   "file": "red_stamp.glb",
+   "scene": "s3+s5",
+   "size_xyz": [
+    0.4,
+    0.379,
+    0.22
+   ],
+   "bbox_min": [
+    -0.2,
+    0,
+    -0.11
+   ],
+   "bbox_max": [
+    0.2,
+    0.379,
+    0.11
+   ],
+   "bytes": 38928,
+   "triangles": 1284,
+   "placements": [
+    [
+     {
+      "position": [
+       1.0,
+       0.9,
+       -0.5
+      ],
+      "rotation": [
+       0,
+       0,
+       0
+      ],
+      "scale": 0.55
+     }
+    ]
+   ],
+   "placement_note": "each placement is a transform chain, outermost group first",
+   "where": "buildScene3: stampGrp (scale .55); buildScene5: redStamp inside boardTilt (scale 1)",
+   "origin": "file origin (0,0,0); node pivots listed in nodes",
+   "nodes": {
+    "red_stamp": [
+     0.0,
+     0.0,
+     -0.0
+    ],
+    "StampBase": [
+     0.0,
+     0.0,
+     -0.0
+    ],
+    "StampHandle": [
+     0.0,
+     0.105,
+     -0.0
+    ]
+   },
+   "animated": {},
+   "text_surfaces": [],
+   "replaces": "sets/red_stamp",
+   "hide_or_delete": [],
+   "ink": true,
+   "notes": "",
+   "open_or_nonmanifold_edges": {}
+  },
+  {
+   "file": "bucket.glb",
+   "scene": "s3",
+   "size_xyz": [
+    0.344,
+    0.429,
+    0.314
+   ],
+   "bbox_min": [
+    -0.172,
+    -0.134,
+    -0.157
+   ],
+   "bbox_max": [
+    0.172,
+    0.295,
+    0.157
+   ],
+   "bytes": 113120,
+   "triangles": 3524,
+   "placements": [
+    [
+     {
+      "position": [
+       1.36,
+       0.94,
+       -0.58
+      ],
+      "rotation": [
+       0,
+       0,
+       0
+      ],
+      "scale": 1.0
+     }
+    ]
+   ],
+   "placement_note": "each placement is a transform chain, outermost group first",
+   "where": "buildScene3: bucketGrp (moves with accountant)",
+   "origin": "file origin (0,0,0); node pivots listed in nodes",
+   "nodes": {
+    "bucket": [
+     0.0,
+     0.0,
+     -0.0
+    ],
+    "BucketBody": [
+     0.0,
+     0.0,
+     -0.0
+    ],
+    "BucketWater": [
+     0.0,
+     0.0,
+     -0.0
+    ],
+    "BucketHandle": [
+     0.0,
+     0.095,
+     -0.0
+    ]
+   },
+   "animated": {},
+   "text_surfaces": [],
+   "replaces": "sets/bucket",
+   "hide_or_delete": [],
+   "ink": true,
+   "notes": "",
+   "open_or_nonmanifold_edges": {}
+  },
+  {
+   "file": "scene04_locker_room.glb",
+   "scene": "s4",
+   "size_xyz": [
+    28,
+    6.211,
+    16
+   ],
+   "bbox_min": [
+    -14,
+    -0.211,
+    -8
+   ],
+   "bbox_max": [
+    14,
+    6,
+    8
+   ],
+   "bytes": 1426052,
+   "triangles": 54752,
+   "placements": [
+    [
+     {
+      "position": [
+       0,
+       0,
+       0
+      ],
+      "rotation": [
+       0,
+       0,
+       0
+      ],
+      "scale": 1.0
+     }
+    ]
+   ],
+   "placement_note": "each placement is a transform chain, outermost group first",
+   "where": "buildScene4: g (0,0,0)",
+   "origin": "file origin (0,0,0); node pivots listed in nodes",
+   "nodes": {
+    "scene04_locker_room": [
+     0.0,
+     0.0,
+     -0.0
+    ],
+    "S4Floor": [
+     0.0,
+     0.0,
+     -0.0
+    ],
+    "S4Walls": [
+     0.0,
+     0.0,
+     -0.0
+    ],
+    "S4Mouldings": [
+     0.0,
+     0.0,
+     -0.0
+    ],
+    "LockerBodies": [
+     0.0,
+     0.0,
+     -0.0
+    ],
+    "LockerDoors": [
+     0.0,
+     0.0,
+     -0.0
+    ],
+    "LockerHardware": [
+     0.0,
+     0.0,
+     -0.0
+    ],
+    "CorridorDoorway": [
+     0.0,
+     0.0,
+     -0.0
+    ],
+    "CorridorDoorLeaf": [
+     2.62,
+     0.0,
+     -2.8
+    ],
+    "ExitSign": [
+     0.0,
+     0.0,
+     -0.0
+    ]
+   },
+   "animated": {},
+   "text_surfaces": [],
+   "replaces": "sets/room_locker",
+   "hide_or_delete": [],
+   "ink": false,
+   "notes": "",
+   "open_or_nonmanifold_edges": {}
+  },
+  {
+   "file": "locker_bench.glb",
+   "scene": "s4",
+   "size_xyz": [
+    2.95,
+    0.44,
+    0.425
+   ],
+   "bbox_min": [
+    -1.475,
+    0,
+    -0.213
+   ],
+   "bbox_max": [
+    1.475,
+    0.44,
+    0.213
+   ],
+   "bytes": 48168,
+   "triangles": 1656,
+   "placements": [
+    [
+     {
+      "position": [
+       1.35,
+       0,
+       -0.3
+      ],
+      "rotation": [
+       0,
+       0,
+       0
+      ],
+      "scale": 1.0
+     }
+    ]
+   ],
+   "placement_note": "each placement is a transform chain, outermost group first",
+   "where": "buildScene4: floor",
+   "origin": "file origin (0,0,0); node pivots listed in nodes",
+   "nodes": {
+    "locker_bench": [
+     0.0,
+     0.0,
+     -0.0
+    ],
+    "BenchSeat": [
+     0.0,
+     0.0,
+     -0.0
+    ],
+    "BenchLegs": [
+     0.0,
+     0.0,
+     -0.0
+    ]
+   },
+   "animated": {},
+   "text_surfaces": [],
+   "replaces": "(bench in sets/room_locker)",
+   "hide_or_delete": [],
+   "ink": true,
+   "notes": "",
+   "open_or_nonmanifold_edges": {}
+  },
+  {
+   "file": "kit_bags.glb",
+   "scene": "s4",
+   "size_xyz": [
+    2.6,
+    0.322,
+    0.259
+   ],
+   "bbox_min": [
+    0.02,
+    0.002,
+    -0.125
+   ],
+   "bbox_max": [
+    2.62,
+    0.324,
+    0.134
+   ],
+   "bytes": 56956,
+   "triangles": 1952,
+   "placements": [
+    [
+     {
+      "position": [
+       0,
+       0,
+       0.12
+      ],
+      "rotation": [
+       0,
+       0,
+       0
+      ],
+      "scale": 1.0
+     }
+    ]
+   ],
+   "placement_note": "each placement is a transform chain, outermost group first",
+   "where": "buildScene4: floor in front of bench",
+   "origin": "file origin (0,0,0); node pivots listed in nodes",
+   "nodes": {
+    "kit_bags": [
+     0.0,
+     0.0,
+     -0.0
+    ],
+    "KitBag_00": [
+     0.24,
+     0.0,
+     -0.0
+    ],
+    "KitBag_01": [
+     0.96,
+     0.0,
+     -0.0
+    ],
+    "KitBag_02": [
+     1.68,
+     0.0,
+     -0.0
+    ],
+    "KitBag_03": [
+     2.4,
+     0.0,
+     -0.0
+    ]
+   },
+   "animated": {},
+   "text_surfaces": [],
+   "replaces": "(bags in sets/room_locker)",
+   "hide_or_delete": [],
+   "ink": true,
+   "notes": "",
+   "open_or_nonmanifold_edges": {}
+  },
+  {
+   "file": "glass_sign.glb",
+   "scene": "s4",
+   "size_xyz": [
+    1.78,
+    1.843,
+    0.34
+   ],
+   "bbox_min": [
+    -0.89,
+    -1.42,
+    -0.19
+   ],
+   "bbox_max": [
+    0.89,
+    0.423,
+    0.15
+   ],
+   "bytes": 65156,
+   "triangles": 1780,
+   "placements": [
+    [
+     {
+      "position": [
+       -1.35,
+       1.42,
+       -1.1
+      ],
+      "rotation": [
+       0,
+       0,
+       0
+      ],
+      "scale": 1.0
+     }
+    ]
+   ],
+   "placement_note": "each placement is a transform chain, outermost group first",
+   "where": "buildScene4: signBase",
+   "origin": "file origin (0,0,0); node pivots listed in nodes",
+   "nodes": {
+    "glass_sign": [
+     0.0,
+     0.0,
+     -0.0
+    ],
+    "SignStand": [
+     0.0,
+     0.0,
+     -0.0
+    ],
+    "GlassPane": [
+     0.0,
+     0.0,
+     -0.0
+    ],
+    "Shard_00": [
+     -0.58,
+     -0.22,
+     -0.01
+    ],
+    "Shard_01": [
+     -0.29,
+     -0.22,
+     -0.01
+    ],
+    "Shard_02": [
+     0.0,
+     -0.22,
+     -0.01
+    ],
+    "Shard_03": [
+     0.29,
+     -0.22,
+     -0.01
+    ],
+    "Shard_04": [
+     0.58,
+     -0.22,
+     -0.01
+    ],
+    "Shard_05": [
+     -0.58,
+     -0.06,
+     -0.01
+    ],
+    "Shard_06": [
+     -0.29,
+     -0.06,
+     -0.01
+    ],
+    "Shard_07": [
+     0.0,
+     -0.06,
+     -0.01
+    ],
+    "Shard_08": [
+     0.29,
+     -0.06,
+     -0.01
+    ],
+    "Shard_09": [
+     0.58,
+     -0.06,
+     -0.01
+    ],
+    "Shard_10": [
+     -0.58,
+     0.1,
+     -0.01
+    ],
+    "Shard_11": [
+     -0.29,
+     0.1,
+     -0.01
+    ],
+    "Shard_12": [
+     0.0,
+     0.1,
+     -0.01
+    ],
+    "Shard_13": [
+     0.29,
+     0.1,
+     -0.01
+    ],
+    "Shard_14": [
+     0.58,
+     0.1,
+     -0.01
+    ],
+    "Shard_15": [
+     -0.58,
+     0.26,
+     -0.01
+    ],
+    "Shard_16": [
+     -0.29,
+     0.26,
+     -0.01
+    ],
+    "Shard_17": [
+     0.0,
+     0.26,
+     -0.01
+    ],
+    "Shard_18": [
+     0.29,
+     0.26,
+     -0.01
+    ],
+    "Shard_19": [
+     0.58,
+     0.26,
+     -0.01
+    ]
+   },
+   "animated": {
+    "GlassPane": "visible = !broken",
+    "Shard_00..19": "hidden until broken; same x0/y0/velocity as S4.shards"
+   },
+   "text_surfaces": [
+    {
+     "name": "glassTex",
+     "center": [
+      0,
+      0,
+      0
+     ],
+     "size": [
+      1.44,
+      0.72
+     ],
+     "u": [
+      1,
+      0,
+      0
+     ],
+     "v": [
+      0,
+      1,
+      0
+     ]
+    }
+   ],
+   "replaces": "sets/sign_stand + 20 cone shards",
+   "hide_or_delete": [],
+   "ink": true,
+   "notes": "M_glass must be transparent, depthWrite=false. Shards start at the old shard grid.",
+   "open_or_nonmanifold_edges": {}
+  },
+  {
+   "file": "debt_block.glb",
+   "scene": "s4",
+   "size_xyz": [
+    0.585,
+    0.491,
+    0.323
+   ],
+   "bbox_min": [
+    -0.292,
+    -0.194,
+    -0.155
+   ],
+   "bbox_max": [
+    0.292,
+    0.297,
+    0.168
+   ],
+   "bytes": 47744,
+   "triangles": 1740,
+   "placements": [
+    [
+     {
+      "position": [
+       -1.62,
+       1.52,
+       -0.94
+      ],
+      "rotation": [
+       0,
+       0,
+       -0.07
+      ],
+      "scale": 1.0
+     }
+    ]
+   ],
+   "placement_note": "each placement is a transform chain, outermost group first",
+   "where": "buildScene4: debtBlock",
+   "origin": "file origin (0,0,0); node pivots listed in nodes",
+   "nodes": {
+    "debt_block": [
+     0.0,
+     0.0,
+     -0.0
+    ],
+    "DebtBlock": [
+     0.0,
+     0.0,
+     -0.0
+    ],
+    "DebtBlockTrim": [
+     0.0,
+     0.0,
+     -0.0
+    ]
+   },
+   "animated": {},
+   "text_surfaces": [
+    {
+     "name": "DEBT",
+     "center": [
+      0,
+      0,
+      0.17
+     ],
+     "size": [
+      0.51,
+      0.29
+     ],
+     "u": [
+      1,
+      0,
+      0
+     ],
+     "v": [
+      0,
+      1,
+      0
+     ]
+    }
+   ],
+   "replaces": "sets/debt_block",
+   "hide_or_delete": [],
+   "ink": true,
+   "notes": "Move canvas plane from z=0.155 to z=0.170.",
+   "open_or_nonmanifold_edges": {}
+  },
+  {
+   "file": "pay_cut_block.glb",
+   "scene": "s4",
+   "size_xyz": [
+    0.585,
+    0.491,
+    0.323
+   ],
+   "bbox_min": [
+    -0.292,
+    -0.194,
+    -0.155
+   ],
+   "bbox_max": [
+    0.292,
+    0.297,
+    0.168
+   ],
+   "bytes": 47760,
+   "triangles": 1740,
+   "placements": [
+    [
+     {
+      "position": [
+       -1.06,
+       1.32,
+       -0.94
+      ],
+      "rotation": [
+       0,
+       0,
+       0.06
+      ],
+      "scale": 1.0
+     }
+    ]
+   ],
+   "placement_note": "each placement is a transform chain, outermost group first",
+   "where": "buildScene4: payCutBlock",
+   "origin": "file origin (0,0,0); node pivots listed in nodes",
+   "nodes": {
+    "pay_cut_block": [
+     0.0,
+     0.0,
+     -0.0
+    ],
+    "PayCutBlock": [
+     0.0,
+     0.0,
+     -0.0
+    ],
+    "PayCutBlockTrim": [
+     0.0,
+     0.0,
+     -0.0
+    ]
+   },
+   "animated": {},
+   "text_surfaces": [
+    {
+     "name": "PAY CUT",
+     "center": [
+      0,
+      0,
+      0.17
+     ],
+     "size": [
+      0.51,
+      0.29
+     ],
+     "u": [
+      1,
+      0,
+      0
+     ],
+     "v": [
+      0,
+      1,
+      0
+     ]
+    }
+   ],
+   "replaces": "sets/pay_block",
+   "hide_or_delete": [],
+   "ink": true,
+   "notes": "Move canvas plane from z=0.155 to z=0.170.",
+   "open_or_nonmanifold_edges": {}
+  },
+  {
+   "file": "player_phone.glb",
+   "scene": "s4",
+   "size_xyz": [
+    0.095,
+    0.175,
+    0.032
+   ],
+   "bbox_min": [
+    -0.047,
+    -0.087,
+    -0.021
+   ],
+   "bbox_max": [
+    0.047,
+    0.087,
+    0.011
+   ],
+   "bytes": 24244,
+   "triangles": 1088,
+   "placements": [
+    [
+     {
+      "position": [
+       0.25,
+       0.9,
+       -0.66
+      ],
+      "rotation": [
+       0,
+       0,
+       0
+      ],
+      "scale": 1.0
+     }
+    ],
+    [
+     {
+      "position": [
+       0.97,
+       0.9,
+       -0.66
+      ],
+      "rotation": [
+       0,
+       0,
+       0
+      ],
+      "scale": 1.0
+     }
+    ],
+    [
+     {
+      "position": [
+       1.69,
+       0.9,
+       -0.66
+      ],
+      "rotation": [
+       0,
+       0,
+       0
+      ],
+      "scale": 1.0
+     }
+    ],
+    [
+     {
+      "position": [
+       2.41,
+       0.9,
+       -0.66
+      ],
+      "rotation": [
+       0,
+       0,
+       0
+      ],
+      "scale": 1.0
+     }
+    ]
+   ],
+   "placement_note": "each placement is a transform chain, outermost group first",
+   "where": "attach to each player's hand if the puppet does not already draw a phone",
+   "origin": "file origin (0,0,0); node pivots listed in nodes",
+   "nodes": {
+    "player_phone": [
+     0.0,
+     0.0,
+     -0.0
+    ],
+    "PlayerPhone": [
+     0.0,
+     0.0,
+     -0.0
+    ],
+    "PlayerPhoneScreen": [
+     0.0,
+     0.0,
+     -0.0
+    ],
+    "PlayerPhoneCamera": [
+     0.0,
+     0.0,
+     -0.0
+    ]
+   },
+   "animated": {},
+   "text_surfaces": [],
+   "replaces": "(new, optional)",
+   "hide_or_delete": [],
+   "ink": true,
+   "notes": "",
+   "open_or_nonmanifold_edges": {}
+  },
+  {
+   "file": "rainy_stadium.glb",
+   "scene": "s5",
+   "size_xyz": [
+    32,
+    8.95,
+    11.59
+   ],
+   "bbox_min": [
+    -16,
+    0,
+    -5.795
+   ],
+   "bbox_max": [
+    16,
+    8.95,
+    5.795
+   ],
+   "bytes": 1075728,
+   "triangles": 32152,
+   "placements": [
+    [
+     {
+      "position": [
+       1.5,
+       0,
+       -1.835
+      ],
+      "rotation": [
+       0,
+       0,
+       0
+      ],
+      "scale": [
+       1,
+       0.7,
+       1
+      ]
+     }
+    ]
+   ],
+   "placement_note": "each placement is a transform chain, outermost group first",
+   "where": "buildScene5: placeProp rainy_stadium; keep scale.y=0.70",
+   "origin": "file origin (0,0,0); node pivots listed in nodes",
+   "nodes": {
+    "RainyStadium": [
+     0.0,
+     0.0,
+     -0.0
+    ],
+    "PitchGrass": [
+     0.0,
+     0.0,
+     0.795
+    ],
+    "PitchTouchline": [
+     0.0,
+     0.0,
+     0.795
+    ],
+    "StandFrontWall": [
+     0.0,
+     0.0,
+     0.795
+    ],
+    "StandTiers": [
+     0.0,
+     0.0,
+     0.795
+    ],
+    "StandSeats": [
+     0.0,
+     0.0,
+     0.795
+    ],
+    "StandBackWall": [
+     0.0,
+     0.0,
+     0.795
+    ],
+    "StandWindows": [
+     0.0,
+     0.0,
+     0.795
+    ],
+    "StandRoof": [
+     0.0,
+     0.0,
+     0.795
+    ],
+    "StandColumns": [
+     0.0,
+     0.0,
+     0.795
+    ],
+    "StandRoofTrusses": [
+     0.0,
+     0.0,
+     0.795
+    ],
+    "StandRoofLamps": [
+     0.0,
+     0.0,
+     0.795
+    ],
+    "Floodlight_01": [
+     -13.6,
+     0.0,
+     -5.655
+    ],
+    "Floodlight_02": [
+     -5.1,
+     0.0,
+     -5.655
+    ],
+    "Floodlight_03": [
+     5.1,
+     0.0,
+     -5.655
+    ],
+    "Floodlight_04": [
+     13.6,
+     0.0,
+     -5.655
+    ]
+   },
+   "animated": {},
+   "text_surfaces": [],
+   "replaces": "rainy_stadium",
+   "hide_or_delete": [],
+   "ink": true,
+   "notes": "",
+   "open_or_nonmanifold_edges": {}
+  },
+  {
+   "file": "torn_umbrella.glb",
+   "scene": "s5",
+   "size_xyz": [
+    1.026,
+    1.069,
+    1.026
+   ],
+   "bbox_min": [
+    -0.513,
+    -0.102,
+    -0.513
+   ],
+   "bbox_max": [
+    0.513,
+    0.967,
+    0.513
+   ],
+   "bytes": 108964,
+   "triangles": 3476,
+   "placements": [
+    [
+     {
+      "position": [
+       -0.28,
+       1.06,
+       -0.46
+      ],
+      "rotation": [
+       0,
+       0,
+       0
+      ],
+      "scale": 1.0
+     }
+    ]
+   ],
+   "placement_note": "each placement is a transform chain, outermost group first",
+   "where": "buildScene5: umbGrp (origin = hand grip)",
+   "origin": "file origin (0,0,0); node pivots listed in nodes",
+   "nodes": {
+    "torn_umbrella": [
+     0.0,
+     0.0,
+     -0.0
+    ],
+    "UmbrellaShaft": [
+     0.0,
+     0.0,
+     -0.0
+    ],
+    "UmbrellaCanopy": [
+     0.0,
+     0.9,
+     -0.0
+    ],
+    "UmbrellaRib_00": [
+     0.0,
+     0.9,
+     -0.0
+    ],
+    "UmbrellaPanel_00": [
+     0.0,
+     0.9,
+     -0.0
+    ],
+    "UmbrellaRib_01": [
+     0.0,
+     0.9,
+     -0.0
+    ],
+    "UmbrellaTornFlap": [
+     0.0,
+     0.752,
+     0.5
+    ],
+    "UmbrellaPanel_01": [
+     0.0,
+     0.9,
+     -0.0
+    ],
+    "UmbrellaRib_02": [
+     0.0,
+     0.9,
+     -0.0
+    ],
+    "UmbrellaPanel_02": [
+     0.0,
+     0.9,
+     -0.0
+    ],
+    "UmbrellaRib_03": [
+     0.0,
+     0.9,
+     -0.0
+    ],
+    "UmbrellaPanel_03": [
+     0.0,
+     0.9,
+     -0.0
+    ],
+    "UmbrellaRib_04": [
+     0.0,
+     0.9,
+     -0.0
+    ],
+    "UmbrellaPanel_04": [
+     0.0,
+     0.9,
+     -0.0
+    ],
+    "UmbrellaRib_05": [
+     0.0,
+     0.9,
+     -0.0
+    ],
+    "UmbrellaPanel_05": [
+     0.0,
+     0.9,
+     -0.0
+    ],
+    "UmbrellaRib_06": [
+     0.0,
+     0.9,
+     -0.0
+    ],
+    "UmbrellaPanel_06": [
+     0.0,
+     0.9,
+     -0.0
+    ],
+    "UmbrellaRib_07": [
+     0.0,
+     0.9,
+     -0.0
+    ],
+    "UmbrellaPanel_07": [
+     0.0,
+     0.9,
+     -0.0
+    ]
+   },
+   "animated": {},
+   "text_surfaces": [],
+   "replaces": "sets/umbrella",
+   "hide_or_delete": [],
+   "ink": true,
+   "notes": "UmbrellaCanopy pivot at the runner (y=0.90).",
+   "open_or_nonmanifold_edges": {}
+  },
+  {
+   "file": "fixture_board.glb",
+   "scene": "s5",
+   "size_xyz": [
+    1.2,
+    2.14,
+    0.5
+   ],
+   "bbox_min": [
+    -0.6,
+    0,
+    -0.25
+   ],
+   "bbox_max": [
+    0.6,
+    2.14,
+    0.25
+   ],
+   "bytes": 64496,
+   "triangles": 2744,
+   "placements": [
+    [
+     {
+      "position": [
+       0.58,
+       0,
+       -1.02
+      ],
+      "rotation": [
+       0,
+       -0.14,
+       0
+      ],
+      "scale": 1.0
+     }
+    ]
+   ],
+   "placement_note": "each placement is a transform chain, outermost group first",
+   "where": "buildScene5: fixPed",
+   "origin": "file origin (0,0,0); node pivots listed in nodes",
+   "nodes": {
+    "fixture_board": [
+     0.0,
+     0.0,
+     -0.0
+    ],
+    "FixturePlinth": [
+     0.0,
+     0.0,
+     -0.0
+    ],
+    "FixtureBlock": [
+     0.0,
+     0.0,
+     -0.0
+    ],
+    "FixtureFrame": [
+     0.0,
+     0.0,
+     -0.0
+    ]
+   },
+   "animated": {},
+   "text_surfaces": [
+    {
+     "name": "fixTex",
+     "center": [
+      0,
+      1.34,
+      0.175
+     ],
+     "size": [
+      0.95,
+      1.44
+     ],
+     "u": [
+      1,
+      0,
+      0
+     ],
+     "v": [
+      0,
+      1,
+      0
+     ]
+    }
+   ],
+   "replaces": "sets/fixture_stand",
+   "hide_or_delete": [],
+   "ink": true,
+   "notes": "",
+   "open_or_nonmanifold_edges": {}
+  },
+  {
+   "file": "tactical_stand.glb",
+   "scene": "s5",
+   "size_xyz": [
+    1.256,
+    1.155,
+    0.736
+   ],
+   "bbox_min": [
+    -0.628,
+    0,
+    -0.368
+   ],
+   "bbox_max": [
+    0.628,
+    1.155,
+    0.368
+   ],
+   "bytes": 48576,
+   "triangles": 1772,
+   "placements": [
+    [
+     {
+      "position": [
+       4.4,
+       0,
+       -0.85
+      ],
+      "rotation": [
+       0,
+       0,
+       0
+      ],
+      "scale": 1.0
+     }
+    ]
+   ],
+   "placement_note": "each placement is a transform chain, outermost group first",
+   "where": "buildScene5: tacArea",
+   "origin": "file origin (0,0,0); node pivots listed in nodes",
+   "nodes": {
+    "tactical_stand": [
+     0.0,
+     0.0,
+     -0.0
+    ],
+    "TacticalStand": [
+     0.0,
+     0.0,
+     -0.0
+    ]
+   },
+   "animated": {},
+   "text_surfaces": [],
+   "replaces": "sets/tactical_frame",
+   "hide_or_delete": [],
+   "ink": true,
+   "notes": "",
+   "open_or_nonmanifold_edges": {}
+  },
+  {
+   "file": "tactical_board.glb",
+   "scene": "s5",
+   "size_xyz": [
+    1.36,
+    0.101,
+    0.98
+   ],
+   "bbox_min": [
+    -0.68,
+    -0.04,
+    -0.49
+   ],
+   "bbox_max": [
+    0.68,
+    0.061,
+    0.49
+   ],
+   "bytes": 40768,
+   "triangles": 1528,
+   "placements": [
+    [
+     {
+      "position": [
+       4.4,
+       1.04,
+       -0.85
+      ],
+      "rotation": [
+       0,
+       0,
+       0
+      ],
+      "scale": 1
+     },
+     {
+      "position": [
+       0,
+       0,
+       0
+      ],
+      "rotation": [
+       0.55,
+       0,
+       0
+      ],
+      "scale": 1
+     }
+    ]
+   ],
+   "placement_note": "each placement is a transform chain, outermost group first",
+   "where": "buildScene5: boardTilt (tilt comes from the group)",
+   "origin": "file origin (0,0,0); node pivots listed in nodes",
+   "nodes": {
+    "tactical_board": [
+     0.0,
+     0.0,
+     -0.0
+    ],
+    "TacticalPanel": [
+     0.0,
+     0.0,
+     -0.0
+    ],
+    "TacticalFrame": [
+     0.0,
+     0.0,
+     -0.0
+    ]
+   },
+   "animated": {},
+   "text_surfaces": [
+    {
+     "name": "tacTex",
+     "center": [
+      0,
+      0.045,
+      0
+     ],
+     "size": [
+      1.26,
+      0.88
+     ],
+     "u": [
+      1,
+      0,
+      0
+     ],
+     "v": [
+      0,
+      0,
+      -1
+     ]
+    },
+    {
+     "name": "redSealTex",
+     "center": [
+      0,
+      0.05,
+      0.02
+     ],
+     "size": [
+      0.64,
+      0.285
+     ],
+     "u": [
+      1,
+      0,
+      0
+     ],
+     "v": [
+      0,
+      0,
+      -1
+     ]
+    }
+   ],
+   "replaces": "sets/tactical_panel",
+   "hide_or_delete": [],
+   "ink": true,
+   "notes": "",
+   "open_or_nonmanifold_edges": {}
+  },
+  {
+   "file": "scene06_choice_room.glb",
+   "scene": "s6",
+   "size_xyz": [
+    28,
+    6.211,
+    16
+   ],
+   "bbox_min": [
+    -14,
+    -0.211,
+    -8
+   ],
+   "bbox_max": [
+    14,
+    6,
+    8
+   ],
+   "bytes": 878896,
+   "triangles": 35620,
+   "placements": [
+    [
+     {
+      "position": [
+       0,
+       0,
+       0
+      ],
+      "rotation": [
+       0,
+       0,
+       0
+      ],
+      "scale": 1.0
+     }
+    ]
+   ],
+   "placement_note": "each placement is a transform chain, outermost group first",
+   "where": "buildScene6: g (0,0,0)",
+   "origin": "file origin (0,0,0); node pivots listed in nodes",
+   "nodes": {
+    "scene06_choice_room": [
+     0.0,
+     0.0,
+     -0.0
+    ],
+    "S6Floor": [
+     0.0,
+     0.0,
+     -0.0
+    ],
+    "S6Walls": [
+     0.0,
+     0.0,
+     -0.0
+    ],
+    "S6Mouldings": [
+     0.0,
+     0.0,
+     -0.0
+    ],
+    "S6UpperPanels": [
+     0.0,
+     0.0,
+     -0.0
+    ],
+    "S6Pilasters": [
+     0.0,
+     0.0,
+     -0.0
+    ],
+    "LightningCrack": [
+     0.0,
+     0.0,
+     -0.0
+    ]
+   },
+   "animated": {},
+   "text_surfaces": [],
+   "replaces": "sets/room_choice",
+   "hide_or_delete": [],
+   "ink": false,
+   "notes": "",
+   "open_or_nonmanifold_edges": {}
+  },
+  {
+   "file": "door_back.glb",
+   "scene": "s6",
+   "size_xyz": [
+    1.04,
+    2.69,
+    0.275
+   ],
+   "bbox_min": [
+    -0.52,
+    0,
+    -0.09
+   ],
+   "bbox_max": [
+    0.52,
+    2.69,
+    0.185
+   ],
+   "bytes": 114820,
+   "triangles": 4632,
+   "placements": [
+    [
+     {
+      "position": [
+       -0.72,
+       0,
+       -2.2
+      ],
+      "rotation": [
+       0,
+       0,
+       0
+      ],
+      "scale": 1.0
+     }
+    ]
+   ],
+   "placement_note": "each placement is a transform chain, outermost group first",
+   "where": "buildScene6: mkDoor(-0.72)",
+   "origin": "file origin (0,0,0); node pivots listed in nodes",
+   "nodes": {
+    "door_back": [
+     0.0,
+     0.0,
+     -0.0
+    ],
+    "DoorCasing": [
+     0.0,
+     0.0,
+     -0.0
+    ],
+    "DoorLeaf": [
+     -0.42,
+     0.0,
+     -0.0
+    ],
+    "DoorHandle": [
+     0.385,
+     0.8,
+     0.1
+    ],
+    "DoorHinge": [
+     0.0,
+     0.0,
+     -0.0
+    ],
+    "DoorHeader": [
+     0.0,
+     0.0,
+     -0.0
+    ]
+   },
+   "animated": {
+    "DoorLeaf": "optional rotation.y about hinge; parent the canvas planes to it"
+   },
+   "text_surfaces": [
+    {
+     "name": "hTex BACK IN 1",
+     "center": [
+      0,
+      2.52,
+      0.11
+     ],
+     "size": [
+      0.92,
+      0.27
+     ],
+     "u": [
+      1,
+      0,
+      0
+     ],
+     "v": [
+      0,
+      1,
+      0
+     ]
+    },
+    {
+     "name": "dTex BACK IN 1",
+     "center": [
+      0,
+      1.38,
+      0.11
+     ],
+     "size": [
+      0.7,
+      1.02
+     ],
+     "u": [
+      1,
+      0,
+      0
+     ],
+     "v": [
+      0,
+      1,
+      0
+     ]
+    }
+   ],
+   "replaces": "sets/door_left",
+   "hide_or_delete": [],
+   "ink": true,
+   "notes": "",
+   "open_or_nonmanifold_edges": {}
+  },
+  {
+   "file": "door_leeds.glb",
+   "scene": "s6",
+   "size_xyz": [
+    1.04,
+    2.69,
+    0.275
+   ],
+   "bbox_min": [
+    -0.52,
+    0,
+    -0.09
+   ],
+   "bbox_max": [
+    0.52,
+    2.69,
+    0.185
+   ],
+   "bytes": 114884,
+   "triangles": 4632,
+   "placements": [
+    [
+     {
+      "position": [
+       0.72,
+       0,
+       -2.2
+      ],
+      "rotation": [
+       0,
+       0,
+       0
+      ],
+      "scale": 1.0
+     }
+    ]
+   ],
+   "placement_note": "each placement is a transform chain, outermost group first",
+   "where": "buildScene6: mkDoor(0.72)",
+   "origin": "file origin (0,0,0); node pivots listed in nodes",
+   "nodes": {
+    "door_leeds": [
+     0.0,
+     0.0,
+     -0.0
+    ],
+    "DoorCasing": [
+     0.0,
+     0.0,
+     -0.0
+    ],
+    "DoorLeaf": [
+     0.42,
+     0.0,
+     -0.0
+    ],
+    "DoorHandle": [
+     -0.385,
+     0.8,
+     0.1
+    ],
+    "DoorHinge": [
+     0.0,
+     0.0,
+     -0.0
+    ],
+    "DoorHeader": [
+     0.0,
+     0.0,
+     -0.0
+    ]
+   },
+   "animated": {
+    "DoorLeaf": "optional rotation.y about hinge; parent the canvas planes to it"
+   },
+   "text_surfaces": [
+    {
+     "name": "hTex NEXT LEEDS",
+     "center": [
+      0,
+      2.52,
+      0.11
+     ],
+     "size": [
+      0.92,
+      0.27
+     ],
+     "u": [
+      1,
+      0,
+      0
+     ],
+     "v": [
+      0,
+      1,
+      0
+     ]
+    },
+    {
+     "name": "dTex NEXT LEEDS",
+     "center": [
+      0,
+      1.38,
+      0.11
+     ],
+     "size": [
+      0.7,
+      1.02
+     ],
+     "u": [
+      1,
+      0,
+      0
+     ],
+     "v": [
+      0,
+      1,
+      0
+     ]
+    }
+   ],
+   "replaces": "sets/door_right",
+   "hide_or_delete": [],
+   "ink": true,
+   "notes": "",
+   "open_or_nonmanifold_edges": {}
+  }
+ ]
+}

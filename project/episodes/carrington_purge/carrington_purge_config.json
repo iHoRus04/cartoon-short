@@ -1,0 +1,105 @@
+{
+  "episode": "1/5",
+  "title": "THE CARRINGTON PURGE",
+  "voice_file": "voice.mp3",
+  "voice_duration_s": 55.4841,
+  "end_card_silence_s": 2.5,
+  "end_card_start_s": 55.5,
+  "total_duration_s": 58.0,
+  "omit_end_card_16x9": true,
+  "fps": 30,
+  "n_frames": 1740,
+  "rules": {
+    "resolution": "1080x1920",
+    "skin_hex": ["#f1c39c", "#e8b88a", "#f2c7a2", "#ad7954", "#efc092", "#d9a270"],
+    "subtitle_lang": "en",
+    "subtitle_highlight_color": "#ffd93b",
+    "lipsync": false,
+    "club_logos_or_sponsors": false,
+    "fictional_story_text": false,
+    "forbidden_sfx": ["crowd", "laugh_track", "whoosh", "rain_noise"]
+  },
+  "scenes": [
+    {
+      "index": 0,
+      "scene_num": 1,
+      "name": "Carrington Manager Office (Championship Season)",
+      "anchor_quote": "Manchester United just got relegated.",
+      "start_s": 0.0,
+      "end_s": 16.32,
+      "pins": [[4.54, 0.28], [6.82, 0.45], [10.44, 0.72], [14.95, 0.90]]
+    },
+    {
+      "index": 1,
+      "scene_num": 2,
+      "name": "Carrington Dressing Room (Championship Season)",
+      "anchor_quote": "You slam the payroll onto",
+      "start_s": 16.32,
+      "end_s": 27.08,
+      "pins": [[19.64, 0.30], [21.96, 0.52], [24.78, 0.78]]
+    },
+    {
+      "index": 2,
+      "scene_num": 3,
+      "name": "Carrington Glass Atrium & Sunny Training Pitch (Championship Season)",
+      "anchor_quote": "The whole room freezes.",
+      "start_s": 27.08,
+      "end_s": 39.06,
+      "pins": [[31.22, 0.32], [35.48, 0.66], [37.40, 0.85]]
+    },
+    {
+      "index": 3,
+      "scene_num": 4,
+      "name": "Championship Opening Day Stadium & Giant LED Jumbotron (Championship Season)",
+      "anchor_quote": "Opening day in the Championship.",
+      "start_s": 39.06,
+      "end_s": 49.86,
+      "pins": [[42.60, 0.32], [44.54, 0.52], [46.22, 0.70]]
+    },
+    {
+      "index": 4,
+      "scene_num": 5,
+      "name": "Carrington Tactics Room: Iron Discipline vs Old Stars (Championship Season)",
+      "anchor_quote": "He vows to destroy you.",
+      "start_s": 49.86,
+      "end_s": 55.5,
+      "pins": [[52.00, 0.38], [53.46, 0.66]]
+    },
+    {
+      "index": 5,
+      "scene_num": 6,
+      "name": "2.5s Silent Black End Card (9:16 Only)",
+      "anchor_quote": "(end card)",
+      "start_s": 55.5,
+      "end_s": 58.0,
+      "pins": []
+    }
+  ],
+  "subtitles": [
+    [0.08, 2.52, "Manchester United just got relegated."],
+    [3.26, 6.22, "On day one, you fire your highest-paid star!"],
+    [6.78, 10.08, "You wake up inside Carrington as the new Red Devils boss."],
+    [10.44, 11.10, "Outside,"],
+    [11.32, 12.80, "all of England is laughing."],
+    [13.24, 13.86, "Inside,"],
+    [14.06, 16.04, "the dressing room is rotten with ego."],
+    [16.48, 19.32, "You slam the payroll onto the table with one rule:"],
+    [19.64, 20.26, "don't run,"],
+    [20.42, 21.58, "you sit on the bench!"],
+    [21.96, 24.36, "The club captain smirks and pushes back."],
+    [24.78, 26.78, "You banish him straight to the reserves!"],
+    [27.34, 28.90, "The whole room freezes."],
+    [29.34, 30.98, "The press calls you insane."],
+    [31.22, 33.84, "Fans demand you're sacked before matchday one."],
+    [34.22, 35.28, "You ignore them all,"],
+    [35.44, 38.84, "and promote three eighteen-year-olds straight into the starting eleven!"],
+    [39.30, 40.80, "Opening day in the Championship."],
+    [41.18, 42.36, "Your kids get battered,"],
+    [42.58, 44.14, "two-nil down by halftime."],
+    [44.54, 45.90, "Then on the big screen..."],
+    [46.20, 49.66, "the captain you cut shows up in rival Leeds United white!"],
+    [50.10, 51.58, "He vows to destroy you."],
+    [52.00, 53.22, "Hold the iron discipline..."],
+    [53.46, 55.26, "or crawl back to the old stars?"]
+  ]
+}

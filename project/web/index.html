@@ -5,5 +5,10 @@
 @font-face{font-family:'DejaVu Serif';src:url('./lib/DejaVuSerif-Italic.ttf') format('truetype');font-style:italic;font-weight:400}
 html,body{margin:0;background:#000}canvas{display:block}</style></head>
 <body><canvas id="c" width="1080" height="1920"></canvas>
-<script>window.addEventListener('error',e=>{window.err=String(e.message);console.log('ERR '+e.message)});</script>
+<script>
+(()=>{const q=new URLSearchParams(location.search),w=+q.get('w')||1080,h=+q.get('h')||1920,c=document.getElementById('c');c.width=w;c.height=h;window._VW=w;window._VH=h;})();
+window.addEventListener('error',e=>{window.err=String(e.message);console.log('ERR '+e.message)});
+</script>
+<script type="module" src="./endcard.js"></script>
+<script type="module" src="./fx_overlay.js"></script>
 <script type="module" src="main.js"></script></body></html>

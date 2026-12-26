@@ -1,0 +1,133 @@
+{
+ "axes": "three.js: X right, Y up, +Z front; metres",
+ "character_height_assumed_m": 1.55,
+ "canvas_texture": "flipY=false",
+ "reused": [
+  {
+   "prop": "tactical_board_442",
+   "file": "../common/payroll_ledger_board.glb",
+   "text_surface": "text_surface_board",
+   "surface_size_m": [
+    1.08,
+    1.08
+   ],
+   "hide_nodes": [
+    "ledger_body"
+   ],
+   "note": "Bang dung 1.2 x 1.75 m, chan thang. Ve so do 4-4-2 + mui ten len text_surface_board."
+  }
+ ],
+ "assets": [
+  {
+   "file": "fergie_time_clock.glb",
+   "bytes": 163164,
+   "size_xyz_three": [
+    2.2,
+    0.95,
+    0.25
+   ],
+   "bbox_min_three": [
+    -1.1,
+    0.0,
+    -0.125
+   ],
+   "bbox_max_three": [
+    1.1,
+    0.95,
+    0.125
+   ],
+   "triangles": 8274,
+   "non_manifold_edges": {},
+   "origin": "(0,0,0) bottom centre",
+   "front": "+Z",
+   "nodes": [
+    "fergie_time_clock",
+    "clock_body",
+    "clock_screen",
+    "rim_lights_a",
+    "rim_lights_b"
+   ],
+   "animatable_nodes": [
+    "rim_lights_a",
+    "rim_lights_b"
+   ],
+   "text_surfaces": [
+    {
+     "node": "clock_screen",
+     "center": [
+      0,
+      0.5,
+      0.058
+     ],
+     "normal": [
+      0,
+      0,
+      1
+     ],
+     "size_m": [
+      1.84,
+      0.56
+     ],
+     "canvas_px": [
+      920,
+      280
+     ]
+    }
+   ],
+   "integration": "Canvas 920x280 cho \"90+3' • FERGIE TIME\". Nhap nhay den: doi emissiveIntensity xen ke rim_lights_a / rim_lights_b."
+  },
+  {
+   "file": "../common/league_table_board.glb",
+   "bytes": 70156,
+   "size_xyz_three": [
+    1.5,
+    1.8,
+    0.18
+   ],
+   "bbox_min_three": [
+    -0.75,
+    0.0,
+    -0.09
+   ],
+   "bbox_max_three": [
+    0.75,
+    1.8,
+    0.09
+   ],
+   "triangles": 3006,
+   "non_manifold_edges": {},
+   "origin": "(0,0,0) bottom centre",
+   "front": "+Z",
+   "nodes": [
+    "league_table_board",
+    "board_body",
+    "table_screen"
+   ],
+   "animatable_nodes": [],
+   "text_surfaces": [
+    {
+     "node": "table_screen",
+     "center": [
+      0,
+      0.93,
+      0.048
+     ],
+     "normal": [
+      0,
+      0,
+      1
+     ],
+     "size_m": [
+      1.26,
+      1.5
+     ],
+     "canvas_px": [
+      840,
+      1000
+     ]
+    }
+   ],
+   "integration": "Canvas 840x1000: cuon hang #22 -> #3 va the MU vs LEEDS. Dat san (y=0) hoac treo tuong (nep o lung)."
+  }
+ ]
+}

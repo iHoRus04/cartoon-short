@@ -1,0 +1,151 @@
+{
+  "episode": "What If Ronaldo Scores 1,000 Goals?",
+  "n_frames": 1824,
+  "end_card_start_s": 58.3,
+  "voice_file": "voice.mp3",
+  "scenes": [
+    {
+      "index": 0,
+      "start_s": 0,
+      "end_s": 15.1,
+      "pins": []
+    },
+    {
+      "index": 1,
+      "start_s": 15.1,
+      "end_s": 23.8,
+      "pins": []
+    },
+    {
+      "index": 2,
+      "start_s": 23.8,
+      "end_s": 36.85,
+      "pins": []
+    },
+    {
+      "index": 3,
+      "start_s": 36.85,
+      "end_s": 46.48,
+      "pins": []
+    },
+    {
+      "index": 4,
+      "start_s": 46.48,
+      "end_s": 58.3,
+      "pins": []
+    },
+    {
+      "index": 5,
+      "start_s": 58.3,
+      "end_s": 60.8,
+      "pins": []
+    }
+  ],
+  "subtitles": [
+    [
+      0.12,
+      3.9,
+      "What if Cristiano Ronaldo hits one thousand official goals?"
+    ],
+    [
+      4.2,
+      5.76,
+      "How insane would that be?"
+    ],
+    [
+      6.3,
+      10.9,
+      "In almost a hundred years, four hundred and ninety-seven players have won the World Cup."
+    ],
+    [
+      11.68,
+      13.86,
+      "Players with one thousand official goals?"
+    ],
+    [
+      14.36,
+      14.82,
+      "Zero."
+    ],
+    [
+      15.4,
+      20.08,
+      "Add up the whole careers of Ronaldo Nazário, Thierry Henry and Zinedine Zidane."
+    ],
+    [
+      20.62,
+      23.52,
+      "They're still eleven goals short of Cristiano alone."
+    ],
+    [
+      24.04,
+      24.88,
+      "The craziest part?"
+    ],
+    [
+      25.4,
+      27.7,
+      "In 2022, at thirty-seven,"
+    ],
+    [
+      27.94,
+      29.92,
+      "you saw him score just sixteen."
+    ],
+    [
+      30.4,
+      31.86,
+      "Everyone said he was finished."
+    ],
+    [
+      32.34,
+      33.16,
+      "Four years later,"
+    ],
+    [
+      33.44,
+      35.46,
+      "he's added more than a hundred and seventy."
+    ],
+    [
+      35.92,
+      36.58,
+      "Eight to go."
+    ],
+    [
+      37.06,
+      40.64,
+      "To catch him, Mbappé needs forty-five goals a year until he's forty."
+    ],
+    [
+      40.8,
+      41.04,
+      "Haaland?"
+    ],
+    [
+      41.54,
+      46.26,
+      "About fifty a year, for twelve straight years, without breaking down."
+    ],
+    [
+      46.7,
+      50.08,
+      "Ronaldo would be the first to reach a thousand with the cameras rolling."
+    ],
+    [
+      50.48,
+      52.5,
+      "Messi is on nine hundred and thirty-seven."
+    ],
+    [
+      52.98,
+      55.24,
+      "The next generation? Barely a chance."
+    ],
+    [
+      55.72,
+      58.1,
+      "So can Messi crash this one-man club?"
+    ]
+  ]
+}

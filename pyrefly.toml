@@ -1,0 +1,11 @@
+# Blender runtime modules (`bpy`, `bmesh`, `mathutils`) are provided by Blender's
+# bundled Python interpreter when running `project/blender/*.py` inside Blender,
+# so they are absent from the system Python 3.11 environment used by the IDE.
+ignore-missing-imports = [
+    "bpy",
+    "bpy.*",
+    "bmesh",
+    "bmesh.*",
+    "mathutils",
+    "mathutils.*",
+]

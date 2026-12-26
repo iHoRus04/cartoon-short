@@ -1,0 +1,56 @@
+[
+  {
+    "a": "vault",
+    "b": "counter",
+    "kind": "review",
+    "intersecting_face_pairs": 0
+  },
+  {
+    "a": "vault",
+    "b": "money_desk",
+    "kind": "review",
+    "intersecting_face_pairs": 0
+  },
+  {
+    "a": "counter",
+    "b": "chart",
+    "kind": "review",
+    "intersecting_face_pairs": 0
+  },
+  {
+    "a": "counter",
+    "b": "money_desk",
+    "kind": "support",
+    "intersecting_face_pairs": 0
+  },
+  {
+    "a": "stamp_desk",
+    "b": "papers",
+    "kind": "support",
+    "intersecting_face_pairs": 0
+  },
+  {
+    "a": "bracket",
+    "b": "roof",
+    "kind": "support",
+    "intersecting_face_pairs": 0
+  },
+  {
+    "a": "roof",
+    "b": "bucket",
+    "kind": "review",
+    "intersecting_face_pairs": 0
+  },
+  {
+    "a": "sign",
+    "b": "debt",
+    "kind": "review",
+    "intersecting_face_pairs": 0
+  },
+  {
+    "a": "sign",
+    "b": "pay",
+    "kind": "impact pose; glass disappears at impact",
+    "intersecting_face_pairs": 0
+  }
+]

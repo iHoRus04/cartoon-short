@@ -1,0 +1,115 @@
+{
+  "episode": "2/5",
+  "title": "REVIVING SIR ALEX'S DNA",
+  "voice_file": "voice.mp3",
+  "voice_duration_s": 66.1159,
+  "end_card_duration_s": 2.5,
+  "end_card_start_s": 66.15,
+  "total_duration_s": 68.65,
+  "omit_end_card_16x9": true,
+  "fps": 30,
+  "n_frames": 2060,
+  "lipsync": [
+    {
+      "start_s": 37.60,
+      "file": "dlg1a_lips.json",
+      "character": "MANAGER_YOU",
+      "quote": "Now!"
+    },
+    {
+      "start_s": 38.48,
+      "file": "dlg1b_lips.json",
+      "character": "MANAGER_YOU",
+      "quote": "Finish it!"
+    }
+  ],
+  "rules": {
+    "resolution": "1080x1920",
+    "skin_hex": ["#f1c39c", "#e8b88a", "#f2c7a2", "#ad7954", "#efc092", "#d9a270"],
+    "subtitle_lang": "en",
+    "subtitle_highlight_color": "#ffd93b",
+    "lipsync": true,
+    "club_logos_or_sponsors": false,
+    "fictional_story_text": false,
+    "forbidden_sfx": ["crowd", "laugh_track", "rain_noise", "raw_white_noise"]
+  },
+  "scenes": [
+    {
+      "index": 0,
+      "scene_num": 1,
+      "name": "Boardroom Ultimatum (2026-27)",
+      "anchor_quote": "Man United: three games, zero points",
+      "start_s": 0.0,
+      "end_s": 8.8,
+      "pins": [[2.2, 0.25], [4.85, 0.55], [6.48, 0.74], [8.12, 0.92]]
+    },
+    {
+      "index": 1,
+      "scene_num": 2,
+      "name": "Carrington Tactical Analysis Room (2026-27)",
+      "anchor_quote": "Your Carrington kids are getting crushed",
+      "start_s": 8.8,
+      "end_s": 31.2,
+      "pins": [[14.15, 0.24], [18.0, 0.41], [21.55, 0.57], [25.44, 0.74], [28.4, 0.88]]
+    },
+    {
+      "index": 2,
+      "scene_num": 3,
+      "name": "Away Stadium -- Fergie Time (2026-27)",
+      "anchor_quote": "And the Red Devils' soul wakes right back up!",
+      "start_s": 31.2,
+      "end_s": 46.56,
+      "pins": [[35.5, 0.28], [37.66, 0.42], [39.4, 0.53], [43.6, 0.81], [45.0, 0.90]]
+    },
+    {
+      "index": 3,
+      "scene_num": 4,
+      "name": "Tactics Room -- Table Climb & Leeds Showdown (2026-27)",
+      "anchor_quote": "Six games unbeaten rockets United",
+      "start_s": 46.56,
+      "end_s": 66.15,
+      "pins": [[50.0, 0.18], [53.94, 0.38], [57.04, 0.54], [61.38, 0.76], [63.98, 0.89]]
+    },
+    {
+      "index": 4,
+      "scene_num": 5,
+      "name": "Interactive End Card over Showdown (2.5s, 9:16 Only)",
+      "anchor_quote": "(end card)",
+      "start_s": 66.15,
+      "end_s": 68.65,
+      "pins": []
+    }
+  ],
+  "subtitles": [
+    [0.06, 0.90, "Man United:"],
+    [1.30, 3.26, "three games, zero points."],
+    [3.68, 6.08, "A red notice just slammed onto your desk:"],
+    [6.48, 7.42, "one more loss,"],
+    [7.58, 8.46, "and you're out!"],
+    [9.00, 11.68, "Your Carrington kids are getting crushed by long balls."],
+    [12.02, 15.52, "A massive hole in midfield is leaking over twenty shots a game."],
+    [15.92, 18.68, "Half-baked possession football is killing this club."],
+    [19.16, 21.14, "With one game left to save your job,"],
+    [21.40, 23.12, "you rip up the fancy tactics..."],
+    [23.34, 25.24, "and bring back Sir Alex's classic"],
+    [25.44, 26.28, "four-four-two!"],
+    [26.62, 27.64, "Direct football."],
+    [27.94, 29.00, "Blistering wingers."],
+    [29.18, 31.02, "And running until the final whistle!"],
+    [31.38, 33.92, "And the Red Devils' soul wakes right back up!"],
+    [34.44, 35.30, "Away from home,"],
+    [35.48, 37.34, "you tap your wristwatch on the touchline:"],
+    [37.66, 38.14, "\"Now!\""],
+    [38.54, 38.98, "\"Finish it!\""],
+    [39.40, 41.74, "Two Carrington wingers tear the defense apart..."],
+    [42.02, 44.38, "a ninety-plus-three winner rips the net!"],
+    [44.96, 46.40, "Fergie Time is back!"],
+    [46.72, 51.12, "Six games unbeaten rockets United from the bottom straight toward the top two!"],
+    [51.56, 53.44, "All of England is starting to tremble..."],
+    [53.94, 56.70, "right as the fixture list calls up the league leaders:"],
+    [57.04, 58.06, "Leeds United."],
+    [58.62, 60.88, "Your former captain is waiting at Old Trafford."],
+    [61.38, 63.58, "Do you unleash Sir Alex's all-out attack..."],
+    [63.98, 65.94, "or play pragmatic to shut him down?"]
+  ]
+}
